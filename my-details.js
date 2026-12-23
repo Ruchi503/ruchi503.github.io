@@ -7,7 +7,7 @@
 const MY_DETAILS = {
 
   // The sentence under your name on the home page
-  tagline: "Paintings, digital illustrations and abstract art.",
+  tagline: "Welcome to ArtSense. Paintings, digital illustrations and abstract art.",
 
   // Falling snow behind every page: true for on, false for off
   snow: true,
@@ -32,7 +32,7 @@ const MY_DETAILS = {
 
   // Your About Me text. Each line in quotes is one paragraph.
   about: [
-    "I'm Ruchi. I make paintings, digital illustrations and abstract art.",
+    "I'm Ruchi, the artist behind ArtSense. I make paintings, digital illustrations and abstract art.",
     "I share my work on Instagram and YouTube. Come and say hello."
   ]
 };
