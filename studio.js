@@ -31,7 +31,7 @@
   };
   $("make-key").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
     name: "Ruchi website studio", description: "Lets my studio page add art to my website",
-    target_name: "Ruchi503", expires_in: "366", contents: "write"
+    target_name: "Ruchi503", expires_in: "365", contents: "write"
   });
 
   /* ---------- talking to GitHub ---------- */
