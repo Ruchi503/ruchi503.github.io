@@ -16,6 +16,9 @@ const MY_DETAILS = {
   instagram: "artsensegirl",
   youtube: "artsensegirl",
 
+  // Your shop's web address, without https://
+  shop: "zaveco.printify.me",
+
   // Your email. Leave it as "" to keep it off the website.
   email: "",
 

@@ -151,6 +151,7 @@
   const links = {
     instagram: clean(me.instagram) && "https://www.instagram.com/" + clean(me.instagram) + "/",
     youtube: clean(me.youtube) && "https://www.youtube.com/@" + clean(me.youtube),
+    shop: clean(me.shop) && "https://" + clean(me.shop).replace(/^https?:\/\//, ""),
     email: clean(me.email) && "mailto:" + clean(me.email)
   };
   $$("[data-link]").forEach(a => {
@@ -159,7 +160,7 @@
     a.href = links[k];
     if (k !== "email") { a.target = "_blank"; a.rel = "noopener"; }
     const h = $("[data-handle]", a);
-    if (h) h.textContent = k === "email" ? clean(me.email) : "@" + clean(me[k]);
+    if (h) h.textContent = k === "shop" ? "Shop my designs" : k === "email" ? clean(me.email) : "@" + clean(me[k]);
   });
 
   /* ---------- about ---------- */
