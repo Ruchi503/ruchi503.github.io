@@ -275,17 +275,19 @@
     const picks = typeof MY_VIDEOS === "undefined" ? [] : MY_VIDEOS.filter(Boolean);
 
     // The newest videos from YouTube. A helper on GitHub refreshes this list every hour.
-    let newest = [];
+    let newest = [], shorts = [];
     for (const place of ["https://raw.githubusercontent.com/Ruchi503/ruchi503.github.io/main/videos.json", "videos.json"]) {
       try {
         const reply = await fetch(place, { cache: "no-cache" });
         if (!reply.ok) continue;
-        newest = (await reply.json()).videos.filter(videoId);
+        const found = await reply.json();
+        newest = found.videos.filter(videoId);
+        shorts = (found.shorts || []).filter(videoId);
         if (newest.length) break;
       } catch (e) { /* try the next one */ }
     }
 
-    const addVideo = (place, v) => {
+    const addVideo = (place, v, tall) => {
       const id = videoId(v);
       const item = make("div", "video");
       if (!id) {
@@ -302,12 +304,13 @@
       img.alt = "";
       if (v.picture) img.src = encodeURI(v.picture);
       else {
-        // The sharp cover, or the smaller one when YouTube hasn't made it yet.
-        const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-        const swap = () => { if (img.src !== small && img.naturalWidth < 200) img.src = small; };
-        img.addEventListener("load", swap);
-        img.addEventListener("error", swap);
-        img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+        // Tries the best cover first, then the ones YouTube always makes.
+        const covers = (tall ? ["oardefault", "maxresdefault", "hqdefault"] : ["maxresdefault", "hqdefault"])
+          .map(size => `https://i.ytimg.com/vi/${id}/${size}.jpg`);
+        const next = () => { if (covers.length && img.naturalWidth < 200) img.src = covers.shift(); };
+        img.addEventListener("load", next);
+        img.addEventListener("error", next);
+        img.src = covers.shift();
       }
       frame.append(img, make("span", "play"));
       a.append(frame, make("span", "video-title", v.title));
@@ -327,6 +330,11 @@
       item.append(a);
       place.append(item);
     };
+    const row = $("#shorts");
+    if (row && shorts.length) {
+      shorts.slice(0, 8).forEach(v => addVideo(row, v, true));
+      row.parentNode.hidden = false;
+    }
     const more = $("#more-videos");
     if (newest.length) newest.slice(0, more ? 7 : 4).forEach(v => addVideo(shelf, v));
     else picks.forEach(v => addVideo(shelf, v));

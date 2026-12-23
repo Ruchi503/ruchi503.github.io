@@ -94,6 +94,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .video-title { display: block; margin-top: .75rem; font-weight: 600; line-height: 1.35; }
 #videos .video:first-child .video-title { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
 #more-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); margin-top: 1.5rem; }
+#shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); margin-top: 1.5rem; }
+#shorts .frame { aspect-ratio: 9 / 16; }
 .more-videos { margin-top: 3.5rem; }
 .more-videos[hidden] { display: none; }
 .more-videos h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
@@ -138,6 +140,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 640px) {
   .kinds, .about { grid-template-columns: 1fr; }
   .kinds { gap: 2.5rem; }
+  #shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
   .top nav { gap: .75rem; font-size: 1.0625rem; }
   .canvas { height: 58svh; min-height: 21rem; }
