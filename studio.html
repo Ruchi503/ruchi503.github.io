@@ -11,7 +11,7 @@
   <link rel="icon" href="studio-icon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=4">
 </head>
 <body>
   <header class="top">
@@ -58,6 +58,14 @@
       <section>
         <h2>Your art</h2>
         <p>Tap a piece to change it. The first piece of each kind is the one on your home page.</p>
+        <details id="years" hidden>
+          <summary id="years-title">Fill in missing years</summary>
+          <form id="years-form">
+            <p>Type the years you know. You can leave the rest empty and come back later.</p>
+            <div id="years-rows"></div>
+            <button class="main" type="submit">Save years</button>
+          </form>
+        </details>
         <div id="pieces"></div>
       </section>
 
@@ -72,6 +80,6 @@
     <option value="Paint on canvas"></option>
     <option value="Oil pastel on paper"></option>
   </datalist>
-  <script src="studio.js?v=3"></script>
+  <script src="studio.js?v=4"></script>
 </body>
 </html>

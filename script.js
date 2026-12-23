@@ -55,7 +55,7 @@
     const type = TYPES[w.type] ? w.type : "painting";
     const n = seen[type] = (seen[type] || 0) + 1;
     return {
-      type, title: w.title || "Untitled", details: w.details || "", file: w.file || "",
+      type, title: w.title || "Untitled", details: [w.details, w.year].filter(Boolean).join(", "), file: w.file || "",
       src: w.file ? encodeURI(w.file) : SAMPLES[type][(n - 1) % 2]
     };
   });

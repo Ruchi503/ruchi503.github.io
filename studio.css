@@ -36,4 +36,12 @@ input[readonly] { background: var(--mist); }
 #pieces form { padding: 0 0 1.5rem; max-width: 34rem; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
 .row .plain { margin-top: 1.5rem; }
+input.year { width: 7rem; }
+#years { margin-top: 1.25rem; padding: 0 1.25rem; background: var(--mist); border-radius: .35rem; }
+#years summary { padding: .9rem 0; font-weight: 600; color: var(--violet); cursor: pointer; }
+#years form { padding-bottom: 1.5rem; }
+#years p { margin: 0 0 1rem; }
+.year-row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 7rem; gap: 1rem; align-items: center; margin: .6rem 0; }
+.year-row img, .year-row .blank { width: 3.5rem; height: 3.5rem; object-fit: cover; background: var(--page); }
+.year-row label { margin: 0; line-height: 1.35; }
 @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .card > img { max-width: 14rem; } }

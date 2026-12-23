@@ -121,6 +121,16 @@
   const fileName = title => (title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "art")
     + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + ".jpg";
 
+  const yearBox = () => {
+    const i = make("input", "year");
+    i.type = "text";
+    i.inputMode = "numeric";
+    i.pattern = "(19|20)[0-9]{2}";
+    i.maxLength = 4;
+    i.title = "Four numbers, such as 2026";
+    return i;
+  };
+
   let count = 0;
   const fields = (piece, box) => {
     const n = ++count;
@@ -140,7 +150,8 @@
     const type = add("Where it goes", choice, piece.type || "painting");
     const details = add("Made with", text(), piece.details || "");
     details.setAttribute("list", "materials");
-    return () => ({ title: title.value.trim(), type: type.value, details: details.value.trim() });
+    const year = add("Year made", yearBox(), piece.year || "");
+    return () => ({ title: title.value.trim(), type: type.value, details: details.value.trim(), year: year.value.trim() });
   };
 
   /* ---------- adding ---------- */
@@ -210,7 +221,7 @@
     e.preventDefault();
     const batch = waiting.map(w => {
       const v = w.read();
-      return { w, piece: { file: fileName(v.title), title: v.title, type: v.type, details: v.details } };
+      return { w, piece: { file: fileName(v.title), title: v.title, type: v.type, details: v.details, year: v.year } };
     });
     if (!batch.length) return;
     const many = batch.length > 1;
@@ -229,7 +240,40 @@
 
   /* ---------- changing ---------- */
   const fresh = {};   // pictures added just now, before the website has them
+  const drawYears = list => {
+    const missing = list.filter(p => !p.year);
+    $("years").hidden = !missing.length;
+    $("years-title").textContent = "Fill in missing years (" + missing.length + ")";
+    const boxes = missing.map((p, n) => {
+      const row = make("div", "year-row");
+      const img = make("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.addEventListener("error", () => img.replaceWith(make("span", "blank")));
+      img.src = fresh[p.file] || encodeURI(p.file);
+      const l = make("label", "", p.title);
+      const box = yearBox();
+      box.id = "y" + n;
+      l.htmlFor = box.id;
+      row.append(img, l, box);
+      return { file: p.file, box, row };
+    });
+    $("years-rows").replaceChildren(...boxes.map(b => b.row));
+    $("years-form").onsubmit = e => {
+      e.preventDefault();
+      const typed = {};
+      boxes.forEach(b => { if (b.box.value.trim()) typed[b.file] = b.box.value.trim(); });
+      if (!Object.keys(typed).length) { say("Type at least one year first.", true); return; }
+      run("Saving the years.", async () => {
+        const now = await save(l => l.map(p => typed[p.file] ? { ...p, year: typed[p.file] } : p), "Add years");
+        draw(now);
+        say("Saved. Your website will change in about a minute.");
+        untilLive(now, "Your website is up to date.");
+      });
+    };
+  };
   const draw = list => {
+    drawYears(list);
     $("pieces").replaceChildren(...list.map(piece => {
       const d = make("details");
       const s = make("summary");
