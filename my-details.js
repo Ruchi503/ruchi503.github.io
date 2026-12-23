@@ -18,7 +18,7 @@ const MY_DETAILS = {
 
   // The access key for your message form, from web3forms.com.
   // This one is safe to be public. Leave it as "" to hide the form.
-  messages: "",
+  messages: "2a3f5b97-5eb8-4152-8c74-2b53864092f9",
 
   // Your shop's web address, without https://
   shop: "zaveco.printify.me",
