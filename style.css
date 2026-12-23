@@ -105,6 +105,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ways a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding: 1.25rem 0; border-top: 2px solid var(--lavender); color: var(--ink); text-decoration: none; }
 .ways li:last-child a { border-bottom: 2px solid var(--lavender); }
 .ways strong { font: 400 clamp(1.75rem, 5vw, 3rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
+.ways .logo { display: inline-block; width: .72em; height: .72em; margin-left: .45em; vertical-align: -.04em; }
 .ways span { color: var(--violet); overflow-wrap: anywhere; }
 .ways a:hover { background: var(--mist); }
 
