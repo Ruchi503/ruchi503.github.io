@@ -21,6 +21,83 @@
   const TYPES = { painting: "Paintings and drawings", digital: "Digital illustrations", indian: "Indian designs", abstract: "Abstract art" };
   const clean = v => String(v || "").trim().replace(/^@/, "");
 
+  /* ---------- snow, behind everything ---------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  if (me.snow && !calm.matches) {
+    const sky = make("canvas", "snow");
+    sky.setAttribute("aria-hidden", "true");
+    const pen = sky.getContext("2d");
+    let w = 0, h = 0, flakes = [], frame = 0, last = 0, on = true;
+    try { on = localStorage.getItem("ruchi-snow") !== "off"; } catch (e) { /* stays on */ }
+
+    const flake = anywhere => {
+      const near = Math.random();
+      return {
+        x: Math.random() * w, y: anywhere ? Math.random() * h : -20,
+        size: 2 + near * near * 7, speed: 16 + near * 34,
+        sway: 8 + Math.random() * 18, turn: Math.random() * 6.3, star: near > 0.62, alpha: 0.45 + near * 0.45
+      };
+    };
+    const size = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2), wide = innerWidth !== w;
+      w = innerWidth; h = innerHeight;
+      sky.width = w * d; sky.height = h * d;
+      pen.setTransform(d, 0, 0, d, 0, 0);
+      const many = Math.min(110, Math.round(w * h / 11000));
+      if (wide) flakes = Array.from({ length: many }, () => flake(true));
+    };
+    const step = now => {
+      const t = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      pen.clearRect(0, 0, w, h);
+      pen.fillStyle = pen.strokeStyle = "#b9a2e4";
+      pen.lineCap = "round";
+      flakes.forEach((f, i) => {
+        f.y += f.speed * t;
+        f.turn += t * 0.6;
+        if (f.y > h + 20) flakes[i] = f = flake(false);
+        const x = f.x + Math.sin(f.turn) * f.sway;
+        pen.globalAlpha = f.alpha;
+        pen.beginPath();
+        if (f.star) {
+          pen.lineWidth = Math.max(1, f.size * 0.17);
+          for (let k = 0; k < 3; k++) {
+            const a = f.turn * 0.4 + k * Math.PI / 3, c = Math.cos(a) * f.size, s = Math.sin(a) * f.size;
+            pen.moveTo(x - c, f.y - s);
+            pen.lineTo(x + c, f.y + s);
+          }
+          pen.stroke();
+        } else {
+          pen.arc(x, f.y, f.size * 0.7, 0, 6.3);
+          pen.fill();
+        }
+      });
+      frame = requestAnimationFrame(step);
+    };
+    const button = make("button", "snow-switch");
+    button.type = "button";
+    const play = () => {
+      cancelAnimationFrame(frame);
+      const go = on && !calm.matches;
+      sky.hidden = !go;
+      button.textContent = on ? "Stop the snow" : "Let it snow";
+      if (go && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(step); }
+    };
+    button.addEventListener("click", () => {
+      on = !on;
+      try { localStorage.setItem("ruchi-snow", on ? "on" : "off"); } catch (e) { /* this page only */ }
+      play();
+    });
+    document.body.prepend(sky);
+    const line = $(".bottom p");
+    if (line) line.after(button);
+    addEventListener("resize", size);
+    document.addEventListener("visibilitychange", play);
+    calm.addEventListener("change", play);
+    size();
+    play();
+  }
+
   /* ---------- sample pictures, shown until real ones are added ---------- */
   const wrap = (w, h, body) => "data:image/svg+xml," + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`);

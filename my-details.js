@@ -9,6 +9,9 @@ const MY_DETAILS = {
   // The sentence under your name on the home page
   tagline: "Paintings, digital illustrations and abstract art.",
 
+  // Falling snow behind every page: true for on, false for off
+  snow: true,
+
   // Your usernames, without the @
   instagram: "artsensegirl",
   youtube: "artsensegirl",
