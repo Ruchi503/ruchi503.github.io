@@ -6,6 +6,7 @@
   const STORE = "ruchi-studio-key";
   const TYPES = { painting: "Paintings and drawings", digital: "Digital illustrations", indian: "Indian designs", abstract: "Abstract art" };
   const BIGGEST = 1800;
+  const SMALL = 1100;   // the quick copy shown in the gallery
 
   const $ = id => document.getElementById(id);
   const make = (tag, cls, text) => {
@@ -96,13 +97,13 @@
   /* ---------- pictures ---------- */
   // Redrawing the photo makes it a good size for the web and drops hidden
   // details, such as where it was taken.
-  const prepare = async file => {
+  const prepare = async (file, biggest) => {
     const url = URL.createObjectURL(file);
     try {
       const img = new Image();
       img.src = url;
       await img.decode();
-      const k = Math.min(1, BIGGEST / Math.max(img.naturalWidth, img.naturalHeight));
+      const k = Math.min(1, biggest / Math.max(img.naturalWidth, img.naturalHeight));
       const c = document.createElement("canvas");
       c.width = Math.round(img.naturalWidth * k);
       c.height = Math.round(img.naturalHeight * k);
@@ -111,9 +112,9 @@
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, c.width, c.height);
-      const data = await new Promise(done => c.toBlob(done, "image/jpeg", 0.9));
+      const data = await new Promise(done => c.toBlob(done, "image/jpeg", biggest < BIGGEST ? 0.8 : 0.9));
       if (!data) throw new Error();
-      return data;
+      return { data, width: c.width, height: c.height };
     } catch (e) {
       throw new Problem(`"${file.name}" couldn't be opened as a picture. Try saving it as a JPEG or PNG first.`);
     } finally { URL.revokeObjectURL(url); }
@@ -147,11 +148,14 @@
     title.required = true;
     const choice = make("select");
     Object.entries(TYPES).forEach(([k, v]) => { const o = make("option", "", v); o.value = k; choice.append(o); });
+    const alt = add("What it shows, in a few words", text(), piece.alt || "");
+    alt.maxLength = 200;
+    alt.placeholder = "A purple mandala on a green background";
     const type = add("Where it goes", choice, piece.type || "painting");
     const details = add("Made with", text(), piece.details || "");
     details.setAttribute("list", "materials");
     const year = add("Year made", yearBox(), piece.year || "");
-    return () => ({ title: title.value.trim(), type: type.value, details: details.value.trim(), year: year.value.trim() });
+    return () => ({ title: title.value.trim(), alt: alt.value.trim(), type: type.value, details: details.value.trim(), year: year.value.trim() });
   };
 
   /* ---------- adding ---------- */
@@ -162,13 +166,14 @@
     say("");
     for (const file of chosen) {
       try {
-        const data = await prepare(file);
+        const { data, width, height } = await prepare(file, BIGGEST);
+        const little = (await prepare(file, SMALL)).data;
         const card = make("div", "card");
         const img = make("img");
         img.src = URL.createObjectURL(data);
         img.alt = "The photo you chose";
         const box = make("div");
-        const item = { data, card, src: img.src, read: fields({}, box) };
+        const item = { data, little, width, height, card, src: img.src, read: fields({}, box) };
         const drop = make("button", "plain", "Don't add this one");
         drop.type = "button";
         drop.addEventListener("click", () => {
@@ -221,14 +226,15 @@
     e.preventDefault();
     const batch = waiting.map(w => {
       const v = w.read();
-      return { w, piece: { file: fileName(v.title), title: v.title, type: v.type, details: v.details, year: v.year } };
+      const file = fileName(v.title);
+      return { w, piece: { file, title: v.title, type: v.type, details: v.details, year: v.year, alt: v.alt, small: "small/" + file, width: w.width, height: w.height } };
     });
     if (!batch.length) return;
     const many = batch.length > 1;
     run(many ? "Adding your art. Keep this page open." : "Adding your picture. Keep this page open.", async () => {
       const list = await save(old => batch.map(b => b.piece).concat(old),
         "Add " + batch.map(b => b.piece.title).join(", "),
-        batch.map(b => ({ file: b.piece.file, data: b.w.data })));
+        batch.flatMap(b => [{ file: b.piece.file, data: b.w.data }, { file: b.piece.small, data: b.w.little }]));
       batch.forEach(b => { fresh[b.piece.file] = b.w.src; b.w.card.remove(); });
       waiting = [];
       $("add").hidden = true;
@@ -311,7 +317,7 @@
       let sure = false;
       off.addEventListener("click", () => {
         if (!sure) { sure = true; off.textContent = "Tap again to remove it"; return; }
-        finish("Removing it.", l => l.filter(p => p.file !== piece.file), "Remove " + piece.title, [piece.file]);
+        finish("Removing it.", l => l.filter(p => p.file !== piece.file), "Remove " + piece.title, [piece.file].concat(piece.small || []));
       });
       d.append(s, f);
       return d;

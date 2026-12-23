@@ -4,141 +4,233 @@
     "title": "Blue & Purple Marble",
     "type": "digital",
     "details": "Procreate",
-    "year": "2023"
+    "year": "2023",
+    "alt": "Abstract digital art of flowing marble swirls in lavender, violet and bright blue",
+    "small": "small/blue-purple-marble-my0fc9djsve.webp",
+    "width": 1800,
+    "height": 1800
   },
   {
     "file": "the-flower-garden-my0evr3cq60.jpg",
     "title": "The flower garden",
     "type": "indian",
     "details": "Procreate",
-    "year": "2026"
+    "year": "2026",
+    "alt": "Round mandala with a ring of pink flowers in the center, surrounded by orange, purple and green shapes on a cream background",
+    "small": "small/the-flower-garden-my0evr3cq60.webp",
+    "width": 1349,
+    "height": 1800
   },
   {
     "file": "green-design-my0evr3cedq.jpg",
     "title": "Green design",
     "type": "indian",
-    "details": "Procreate"
+    "details": "Procreate",
+    "alt": "Mandala with an orange flower and pink curls in the center of a pale green shape covered in black swirls, on a bright green background",
+    "small": "small/green-design-my0evr3cedq.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "the-more-you-know-my0evr3cxxu.jpg",
     "title": "The more you know",
     "type": "indian",
-    "details": ""
+    "details": "",
+    "alt": "Symmetrical plum and mauve brushstroke pattern around a small white center, on a light blue background",
+    "small": "small/the-more-you-know-my0evr3cxxu.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "pomegranate-my0evr3c894.jpg",
     "title": "Pomegranate",
     "type": "painting",
-    "details": "Procreate"
+    "details": "Procreate",
+    "alt": "Round pomegranate-pink mandala with a purple star-shaped center and small dots, on a pale blue background",
+    "small": "small/pomegranate-my0evr3c894.webp",
+    "width": 1349,
+    "height": 1800
   },
   {
     "file": "brother-design-my0evr3c7rg.jpg",
     "title": "Brother design",
     "type": "indian",
-    "details": "Procreate"
+    "details": "Procreate",
+    "alt": "Square blue mandala with curling light blue shapes and a detailed gray and blue center, on a pale blue background",
+    "small": "small/brother-design-my0evr3c7rg.webp",
+    "width": 1349,
+    "height": 1800
   },
   {
     "file": "flower-patterns-design-my0eli8tj45.jpg",
     "title": "Flower patterns design",
     "type": "indian",
     "details": "Procreate",
-    "year": "2023"
+    "year": "2023",
+    "alt": "Repeating pattern of pink flowers arranged in circles, with green, orange and blue lace-like details",
+    "small": "small/flower-patterns-design-my0eli8tj45.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "the-many-colors-my0eh3dwiwl.jpg",
     "title": "The many colors",
     "type": "indian",
-    "details": "made in Procreate"
+    "details": "made in Procreate",
+    "alt": "Large layered mandala in pink, light blue, purple, orange and teal on a yellow background",
+    "small": "small/the-many-colors-my0eh3dwiwl.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "christmas-tree.jpg",
     "title": "Christmas tree with a bow",
     "type": "painting",
-    "details": "Paint on canvas"
+    "details": "Paint on canvas",
+    "alt": "Painting of a decorated Christmas tree topped with a dark red bow, beside a small house in the snow, under a swirling purple, red and yellow sky",
+    "small": "small/christmas-tree.webp",
+    "width": 1246,
+    "height": 1512
   },
   {
     "file": "petal-mandala.jpg",
     "title": "Petal mandala",
     "type": "indian",
-    "details": "Digital illustration"
+    "details": "Digital illustration",
+    "alt": "Mandala with purple, pink and blue petals outlined in black on a light green background",
+    "small": "small/petal-mandala.webp",
+    "width": 1349,
+    "height": 1800
   },
   {
     "file": "ice-skating.jpg",
     "title": "Me and my brother ice skating",
     "type": "digital",
-    "details": "Digital illustration, made in Procreate"
+    "details": "Digital illustration, made in Procreate",
+    "alt": "Digital illustration of a boy and a girl ice skating in front of a tall Christmas tree and a brick building on a starry evening",
+    "small": "small/ice-skating.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "swirls.jpg",
     "title": "ArtSense logo",
     "type": "abstract",
     "details": "Digital illustration",
-    "year": ""
+    "year": "",
+    "alt": "ArtSense logo: two curling lavender shapes outlined in black on a pink background, with thin black letters between them",
+    "small": "small/swirls.webp",
+    "width": 1800,
+    "height": 1800
   },
   {
     "file": "snowy-castle.jpg",
     "title": "Christmas tree and snowy castle",
     "type": "digital",
-    "details": "Digital illustration"
+    "details": "Digital illustration",
+    "alt": "Digital illustration of a decorated Christmas tree with a yellow star beside a brown castle in the snow, under a purple sky",
+    "small": "small/snowy-castle.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "building.jpg",
     "title": "Building at sunset",
     "type": "painting",
-    "details": "Marker on paper"
+    "details": "Marker on paper",
+    "alt": "Marker drawing of a grand building with tall arched windows and a small dome, against an orange, yellow and blue sky",
+    "small": "small/building.webp",
+    "width": 1624,
+    "height": 1147
   },
   {
     "file": "striped-flower.jpg",
     "title": "Striped flower",
     "type": "abstract",
-    "details": "Marker on paper"
+    "details": "Marker on paper",
+    "alt": "Marker drawing of a flower with a yellow and black dotted center and wavy striped petals in pink, purple, orange and green",
+    "small": "small/striped-flower.webp",
+    "width": 1038,
+    "height": 1573
   },
   {
     "file": "birthday-mandala.jpg",
     "title": "Birthday mandala",
     "type": "digital",
-    "details": "Digital illustration"
+    "details": "Digital illustration",
+    "alt": "Colorful birthday mandala in pink, orange, turquoise and purple, with mirrored white handwriting around it on a blue background",
+    "small": "small/birthday-mandala.webp",
+    "width": 1349,
+    "height": 1800
   },
   {
     "file": "forest.jpg",
     "title": "Purple forest",
     "type": "abstract",
-    "details": "Marker on paper"
+    "details": "Marker on paper",
+    "alt": "Marker drawing of green pine trees between winding purple branches on a blue and teal background",
+    "small": "small/forest.webp",
+    "width": 1182,
+    "height": 1800
   },
   {
     "file": "cafe.jpg",
     "title": "Starbucks during the holidays",
     "type": "painting",
-    "details": "Marker on paper"
+    "details": "Marker on paper",
+    "alt": "Marker drawing of a Starbucks counter during the holidays, with a pastry case, red displays and a snowman sign",
+    "small": "small/cafe.webp",
+    "width": 1800,
+    "height": 1231
   },
   {
     "file": "pinwheel-mandala.jpg",
     "title": "Pinwheel mandala",
     "type": "indian",
-    "details": "Digital illustration"
+    "details": "Digital illustration",
+    "alt": "Pinwheel-shaped mandala with spinning purple, blue, green and orange points on a pink background",
+    "small": "small/pinwheel-mandala.webp",
+    "width": 1800,
+    "height": 1349
   },
   {
     "file": "circles.jpg",
     "title": "Circles and flowers",
     "type": "abstract",
-    "details": "Marker on paper"
+    "details": "Marker on paper",
+    "alt": "Sketchbook pages filled with colorful patterned circles, flowers and a red leaf, with markers lying along the top",
+    "small": "small/circles.webp",
+    "width": 1800,
+    "height": 1350
   },
   {
     "file": "citrus-mandala.jpg",
     "title": "Citrus mandala",
     "type": "indian",
-    "details": "Digital illustration"
+    "details": "Digital illustration",
+    "alt": "Square mandala frame decorated with orange slices, green curls and pink hearts around a blue and purple four-pointed flower",
+    "small": "small/citrus-mandala.webp",
+    "width": 1349,
+    "height": 1800
   },
   {
     "file": "sketchbook-tree.jpg",
     "title": "Sketchbook trees",
     "type": "painting",
-    "details": "Marker on paper"
+    "details": "Marker on paper",
+    "alt": "Open sketchbook with marker drawings of pine trees, one in a green field and one surrounded by pink and blue swirls",
+    "small": "small/sketchbook-tree.webp",
+    "width": 1330,
+    "height": 1440
   },
   {
     "file": "tree-with-lights.jpg",
     "title": "Tree with lights",
     "type": "digital",
-    "details": "Digital illustration"
+    "details": "Digital illustration",
+    "alt": "Digital illustration of a green Christmas tree with strings of red and yellow lights and a glowing yellow star",
+    "small": "small/tree-with-lights.webp",
+    "width": 832,
+    "height": 1800
   }
 ]

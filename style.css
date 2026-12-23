@@ -20,7 +20,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: var(--violet); text-underline-offset: .25em; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
-h1, h2, .name { font-family: "Yeseva One", "Didot", Georgia, serif; font-weight: 400; line-height: 1.05; margin: 0; }
+h1, h2, h3, .name { font-family: "Yeseva One", "Didot", Georgia, serif; font-weight: 400; line-height: 1.05; margin: 0; }
 h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
 button { font: inherit; color: inherit; cursor: pointer; }
 
@@ -62,14 +62,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; list-style: none; padding: 0; margin: 0; }
 .links a { display: inline-block; padding: .5rem 0; }
 
+/* Headings for screen readers and search, where the page already makes sense by eye */
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Gallery */
 .filters { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 3vw, 2.25rem); margin: 1.25rem 0 2.25rem; }
 #grid { columns: 3 17rem; column-gap: clamp(1.25rem, 3vw, 2.5rem); }
-.work { display: block; width: 100%; break-inside: avoid; padding: 0; margin: 0 0 2.5rem; border: 0; background: none; text-align: left; }
+.work { break-inside: avoid; margin: 0 0 2.5rem; padding-bottom: 1px; cursor: pointer; }
+.work button { display: block; width: 100%; padding: 0; border: 0; background: none; }
 .work img { width: 100%; }
 .caption { display: block; margin-top: .7rem; line-height: 1.4; }
-.caption strong, .caption span { display: block; font-weight: 400; }
-.caption strong, #viewer-title { font-weight: 600; }
+.caption span { display: block; }
+.caption h3, #viewer-title, h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 .caption span, #viewer-details { color: var(--plum); }
 .missing { display: block; padding: 2rem 1.25rem; background: var(--mist); }
 
@@ -91,7 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .play { position: absolute; left: 1rem; bottom: 1rem; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--violet); }
 .play::after { content: ""; position: absolute; left: 39%; top: 30%; border: solid transparent; border-width: .7rem 0 .7rem 1.15rem; border-left-color: #fff; }
 .video a:hover .play { background: var(--ink); }
-.video-title { display: block; margin-top: .75rem; font-weight: 600; line-height: 1.35; }
+.video .video-title { display: block; margin-top: .75rem; line-height: 1.35; }
 #videos .video:first-child .video-title { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
 #more-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); margin-top: 1.5rem; }
 #shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); margin-top: 1.5rem; }

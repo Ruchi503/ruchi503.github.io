@@ -30,6 +30,9 @@ const MY_DETAILS = {
   // Leave it as "" to show a piece of art instead.
   photo: "ruchi.jpg",
 
+  // What your photo shows, for Google and for people who can't see it
+  photoShows: "Ruchi smiling and holding up a handful of colorful markers",
+
   // Your About Me text. Each line in quotes is one paragraph.
   about: [
     "I'm Ruchi, the artist behind ArtSense. I make paintings, digital illustrations and abstract art.",

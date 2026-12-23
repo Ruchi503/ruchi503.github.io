@@ -19,6 +19,7 @@
 
   const me = MY_DETAILS;
   const TYPES = { painting: "Paintings and drawings", digital: "Digital illustrations", indian: "Indian designs", abstract: "Abstract art" };
+  const KIND = { painting: "art", digital: "digital illustration", indian: "Indian design", abstract: "abstract art" };
   const clean = v => String(v || "").trim().replace(/^@/, "");
 
   /* ---------- snow, behind everything ---------- */
@@ -168,17 +169,26 @@
     const type = TYPES[w.type] ? w.type : "painting";
     const n = seen[type] = (seen[type] || 0) + 1;
     return {
-      type, title: w.title || "Untitled", details: [w.details, w.year].filter(Boolean).join(", "), file: w.file || "",
+      type, title: w.title || "Untitled", made: w.details || "", year: w.year || "", width: w.width, height: w.height,
+      alt: w.alt || (w.title || "Untitled") + ", " + KIND[type] + " by Ruchi", small: w.small ? encodeURI(w.small) : "",
+      details: [w.details, w.year].filter(Boolean).join(", "), file: w.file || "",
       src: w.file ? encodeURI(w.file) : SAMPLES[type][(n - 1) % 2]
     };
   });
-  const picture = w => {
+  // Lists use the small copy, which loads fast. The full picture opens in the viewer.
+  const picture = (w, full, now) => {
     const img = make("img");
-    img.alt = w.title;
-    img.loading = "lazy";
-    img.addEventListener("error", () => img.replaceWith(make("span", "missing",
-      `Can't find a picture named "${w.file}". Check that it's uploaded and the name matches exactly.`)));
-    img.src = w.src;
+    img.alt = w.alt || w.title;
+    img.decoding = "async";
+    if (!full && !now) img.loading = "lazy";
+    if (w.width && w.height) { img.width = w.width; img.height = w.height; }
+    img.addEventListener("error", () => {
+      if (img.dataset.small) { delete img.dataset.small; img.src = w.src; return; }
+      img.replaceWith(make("span", "missing",
+        `Can't find a picture named "${w.file}". Check that it's uploaded and the name matches exactly.`));
+    });
+    if (w.small && !full) img.dataset.small = "yes";
+    img.src = w.small && !full ? w.small : w.src;
     return img;
   };
 
@@ -202,9 +212,9 @@
   /* ---------- about ---------- */
   const about = $("#about-text");
   if (about) {
-    [].concat(me.about || []).forEach(t => about.append(make("p", "", t)));
+    about.replaceChildren(...[].concat(me.about || []).map(t => make("p", "", t)));
     $("#about-photo").append(picture(me.photo
-      ? { title: "Ruchi", file: me.photo, src: encodeURI(me.photo) }
+      ? { title: "Ruchi", alt: me.photoShows || "The artist Ruchi", file: me.photo, src: encodeURI(me.photo) }
       : works[0] || { title: "Sample artwork", src: SAMPLES.painting[0] }));
   }
 
@@ -232,7 +242,7 @@
     const open = i => {
       at = (i + shown.length) % shown.length;
       const w = shown[at];
-      $("#viewer-picture").replaceChildren(picture(w));
+      $("#viewer-picture").replaceChildren(picture(w, true));
       $("#viewer-title").textContent = w.title;
       $("#viewer-details").textContent = w.details;
       if (!box.open) box.showModal();
@@ -241,18 +251,41 @@
       if (!TYPES[type]) type = "all";
       filters.forEach(f => f.dataset.filter === type
         ? f.setAttribute("aria-current", "true") : f.removeAttribute("aria-current"));
+      $("#grid-title").textContent = TYPES[type] || "All artwork";
       shown = works.filter(w => type === "all" || w.type === type);
       grid.replaceChildren(...shown.map((w, i) => {
-        const b = make("button", "work");
+        const box = make("div", "work"), b = make("button"), cap = make("div", "caption");
         b.type = "button";
-        const cap = make("span", "caption");
-        cap.append(make("strong", "", w.title), make("span", "", w.details));
-        b.append(picture(w), cap);
-        b.addEventListener("click", () => open(i));
-        return b;
+        b.append(picture(w, false, i < 2));
+        cap.append(make("h3", "", w.title), make("span", "", w.details));
+        box.append(b, cap);
+        box.addEventListener("click", () => open(i));
+        return box;
       }));
       if (!shown.length) grid.append(make("p", "", "New pieces are on the way."));
     };
+    // Tells search engines what each picture is. Always matches the gallery.
+    const site = "https://ruchi503.github.io/";
+    const facts = make("script");
+    facts.type = "application/ld+json";
+    facts.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "CollectionPage", "@id": site + "gallery.html#page",
+      url: site + "gallery.html", name: "Ruchi's art gallery", isPartOf: { "@id": site + "#site", "@type": "WebSite", name: "ArtSense", url: site },
+      author: { "@type": "Person", "@id": site + "#ruchi", name: "Ruchi", url: site + "about.html" },
+      mainEntity: {
+        "@type": "ItemList", numberOfItems: works.length,
+        itemListElement: works.map((w, i) => ({
+          "@type": "ListItem", position: i + 1,
+          item: {
+            "@type": "VisualArtwork", name: w.title, description: w.alt, image: site + w.src, artform: TYPES[w.type],
+            artMedium: w.made || undefined, dateCreated: w.year || undefined,
+            creator: { "@id": site + "#ruchi", "@type": "Person", name: "Ruchi" }
+          }
+        }))
+      }
+    });
+    document.head.append(facts);
+
     const fromAddress = () => show(location.hash.slice(1));
     window.addEventListener("hashchange", fromAddress);
     fromAddress();
@@ -313,7 +346,7 @@
         img.src = covers.shift();
       }
       frame.append(img, make("span", "play"));
-      a.append(frame, make("span", "video-title", v.title));
+      a.append(frame, make("h3", "video-title", v.title));
       a.setAttribute("aria-label", "Play video: " + v.title);
       if (PLAY_HERE) a.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey) return;
@@ -324,7 +357,7 @@
         player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         player.allowFullscreen = true;
         player.referrerPolicy = "strict-origin-when-cross-origin";
-        a.replaceWith(player, make("span", "video-title", v.title));
+        a.replaceWith(player, make("h3", "video-title", v.title));
         player.focus();
       });
       item.append(a);
