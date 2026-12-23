@@ -1,0 +1,119 @@
+/* Colors: change these six to restyle the whole website. */
+:root {
+  --page: #f7f4fd;
+  --mist: #e9e1f8;
+  --lavender: #c6b2ea;
+  --violet: #6b3fa0;
+  --plum: #4b2c7d;
+  --ink: #2e1a47;
+  --edge: clamp(1.25rem, 5vw, 4.5rem);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--page); color: var(--ink);
+  font: 400 1.125rem/1.6 "Figtree", "Avenir Next", system-ui, sans-serif;
+}
+main { flex: 1; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--violet); text-underline-offset: .25em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+h1, h2, .name { font-family: "Yeseva One", "Didot", Georgia, serif; font-weight: 400; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Top menu */
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; padding: 1.25rem var(--edge); }
+.name { font-size: 1.75rem; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: clamp(1.1rem, 3vw, 2.25rem); }
+.top nav a, .filters a { color: var(--ink); text-decoration: none; padding: .6rem 0; border-bottom: 3px solid transparent; }
+.top nav a:hover, .filters a:hover { border-color: var(--lavender); }
+.top nav a[aria-current], .filters a[aria-current] { border-color: var(--violet); }
+
+/* Home */
+.canvas { position: relative; height: 66vh; height: 66svh; min-height: 24rem; background: var(--mist); overflow: hidden; }
+#paint { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.canvas-words { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(1.25rem, 4vw, 2.5rem); pointer-events: none; }
+.canvas h1 { font-size: clamp(6rem, 25vw, 19rem); line-height: .85; margin-left: -.03em; }
+.canvas-words p { margin: 1.5rem 0 0; font-size: clamp(1.125rem, 2vw, 1.375rem); }
+.paint-help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding: .75rem var(--edge); }
+.paint-help p { margin: 0; }
+.plain { background: none; border: 0; padding: .6rem 0; color: var(--violet); text-decoration: underline; text-underline-offset: .25em; }
+.kinds { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: end; padding: clamp(3rem, 8vw, 6rem) var(--edge); }
+.kinds a { color: var(--ink); text-decoration: none; }
+.kinds img { width: 100%; object-fit: cover; aspect-ratio: 1; }
+.kinds a:first-child img { aspect-ratio: 4 / 5; }
+.kinds h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin-top: 1rem; }
+.kinds a:hover h2 { text-decoration: underline; text-decoration-color: var(--violet); text-decoration-thickness: 3px; text-underline-offset: .2em; }
+
+/* Inside pages */
+.page { padding: clamp(2.5rem, 7vw, 5rem) var(--edge) clamp(4rem, 9vw, 7rem); }
+.about { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.about img { width: 100%; }
+#about-text { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.55; max-width: 34em; margin: 1.75rem 0; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; list-style: none; padding: 0; margin: 0; }
+.links a { display: inline-block; padding: .5rem 0; }
+
+/* Gallery */
+.filters { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 3vw, 2.25rem); margin: 1.25rem 0 2.25rem; }
+#grid { columns: 3 17rem; column-gap: clamp(1.25rem, 3vw, 2.5rem); }
+.work { display: block; width: 100%; break-inside: avoid; padding: 0; margin: 0 0 2.5rem; border: 0; background: none; text-align: left; }
+.work img { width: 100%; }
+.caption { display: block; margin-top: .7rem; line-height: 1.4; }
+.caption strong, .caption span { display: block; font-weight: 400; }
+.caption strong, #viewer-title { font-weight: 600; }
+.caption span, #viewer-details { color: var(--plum); }
+.missing { display: block; padding: 2rem 1.25rem; background: var(--mist); }
+
+#viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 1rem var(--edge); background: var(--page); color: var(--ink); }
+#viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .75rem; }
+#viewer .plain { justify-self: end; }
+#viewer-picture { min-height: 0; display: grid; place-items: center; grid-template-rows: minmax(0, 1fr); }
+#viewer-picture img { width: 100%; height: 100%; object-fit: contain; }
+.viewer-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; }
+.viewer-foot p { margin: 0; line-height: 1.4; }
+.viewer-foot div:last-child { display: flex; gap: 1.5rem; }
+
+/* Videos */
+#videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); margin-top: 2.25rem; }
+.video:first-child { grid-column: 1 / -1; }
+.video a { display: block; color: var(--ink); text-decoration: none; }
+.frame { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); overflow: hidden; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; left: 1rem; bottom: 1rem; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--violet); }
+.play::after { content: ""; position: absolute; left: 39%; top: 30%; border: solid transparent; border-width: .7rem 0 .7rem 1.15rem; border-left-color: #fff; }
+.video a:hover .play { background: var(--ink); }
+.video-title { display: block; margin-top: .75rem; font-weight: 600; line-height: 1.35; }
+.video:first-child .video-title { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
+#videos.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pairs .video:first-child { grid-column: auto; }
+.pairs .video:first-child .video-title { font: inherit; font-weight: 600; line-height: 1.35; }
+.watch { padding-top: 0; }
+.watch h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.more { margin: 2.5rem 0 0; }
+
+/* Contact */
+.ways { list-style: none; padding: 0; margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
+.ways a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding: 1.25rem 0; border-top: 2px solid var(--lavender); color: var(--ink); text-decoration: none; }
+.ways li:last-child a { border-bottom: 2px solid var(--lavender); }
+.ways strong { font: 400 clamp(1.75rem, 5vw, 3rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
+.ways span { color: var(--violet); overflow-wrap: anywhere; }
+.ways a:hover { background: var(--mist); }
+
+/* Bottom of every page */
+.bottom { background: var(--ink); color: #fff; padding: 1.5rem var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; }
+.bottom p { margin: 0; }
+.bottom a { color: #fff; }
+.bottom a:hover { color: var(--lavender); }
+.bottom :focus-visible { outline-color: var(--lavender); }
+.notice { margin: 0; padding: 1rem var(--edge); background: var(--plum); color: #fff; }
+
+@media (max-width: 640px) {
+  .kinds, .about { grid-template-columns: 1fr; }
+  .kinds { gap: 2.5rem; }
+  #videos, #videos.pairs { grid-template-columns: minmax(0, 1fr); }
+  .top nav { gap: .75rem; font-size: 1.0625rem; }
+  .canvas { height: 58svh; min-height: 21rem; }
+}

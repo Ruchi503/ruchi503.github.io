@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruchi, artist</title>
+  <meta name="description" content="Paintings, digital illustrations and abstract art by Ruchi.">
+  <meta name="theme-color" content="#f7f4fd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236b3fa0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="index.html">Ruchi</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="videos.html">Videos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="canvas">
+      <canvas id="paint" aria-hidden="true"></canvas>
+      <div class="canvas-words">
+        <h1>Ruchi</h1>
+        <p data-tagline></p>
+      </div>
+    </section>
+    <div class="paint-help">
+      <p>This page is a canvas. Paint on it with your finger, pencil or mouse.</p>
+      <button class="plain" id="clear" type="button">Clear the canvas</button>
+    </div>
+
+    <section class="kinds" aria-label="Artwork">
+      <a href="gallery.html#painting"><div data-cover="painting"></div><h2>Paintings and drawings</h2></a>
+      <a href="gallery.html#digital"><div data-cover="digital"></div><h2>Digital illustrations</h2></a>
+      <a href="gallery.html#abstract"><div data-cover="abstract"></div><h2>Abstract art</h2></a>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <p>© Ruchi 2026/ArtSense studios</p>
+    <ul class="links">
+      <li><a data-link="instagram">Instagram</a></li>
+      <li><a data-link="youtube">YouTube</a></li>
+    </ul>
+  </footer>
+
+  <script src="my-details.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

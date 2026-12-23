@@ -1,0 +1,257 @@
+/* This file makes the website work. You don't need to change it. */
+(function () {
+  "use strict";
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const make = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+
+  // A typing slip in my-details.js stops it loading, so say so plainly.
+  if (typeof MY_DETAILS === "undefined" || typeof MY_ARTWORK === "undefined") {
+    document.body.prepend(make("p", "notice",
+      "my-details.js has a small typing mistake, so your details can't load. Check for a missing quote mark or comma near your last change."));
+    return;
+  }
+
+  const me = MY_DETAILS;
+  const TYPES = { painting: "Paintings and drawings", digital: "Digital illustrations", abstract: "Abstract art" };
+  const clean = v => String(v || "").trim().replace(/^@/, "");
+
+  /* ---------- sample pictures, shown until real ones are added ---------- */
+  const wrap = (w, h, body) => "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`);
+  const SAMPLES = {
+    painting: [
+      wrap(800, 1000, `<rect width="800" height="1000" fill="#d9c9f0"/><circle cx="545" cy="300" r="120" fill="#f7effc"/><path d="M0 560Q200 430 420 540T800 480V1000H0Z" fill="#a78bd6"/><path d="M0 690Q240 570 470 680T800 640V1000H0Z" fill="#7c58b8"/><path d="M0 840Q260 740 520 830T800 800V1000H0Z" fill="#4b2c7d"/>`),
+      wrap(1000, 760, `<rect width="1000" height="760" fill="#f1e8fa"/><path d="M485 760Q470 560 500 330M500 560Q400 500 350 400M505 520Q610 470 660 350" stroke="#5b3a8f" stroke-width="9" fill="none"/><g fill="#a78bd6"><ellipse cx="500" cy="220" rx="52" ry="112"/><ellipse cx="435" cy="255" rx="45" ry="100" transform="rotate(-38 435 255)" fill="#c3aee6"/><ellipse cx="565" cy="255" rx="45" ry="100" transform="rotate(38 565 255)" fill="#8462bf"/><ellipse cx="325" cy="345" rx="34" ry="76" transform="rotate(-28 325 345)"/><ellipse cx="685" cy="295" rx="36" ry="80" transform="rotate(26 685 295)" fill="#d8b7e6"/></g>`)
+    ],
+    digital: [
+      wrap(1000, 800, `<rect width="1000" height="800" fill="#38205f"/><circle cx="700" cy="250" r="105" fill="#efe4fb"/><circle cx="660" cy="225" r="100" fill="#38205f"/><g fill="#cbb8ea"><circle cx="180" cy="150" r="6"/><circle cx="330" cy="260" r="4"/><circle cx="480" cy="110" r="5"/><circle cx="870" cy="120" r="4"/><circle cx="880" cy="400" r="6"/></g><path d="M0 800V560h130v-90h120v160h90V390h150v210h80V500h140v130h110V440h180v360Z" fill="#7650b0"/><g fill="#f0dcf7"><rect x="375" y="430" width="28" height="38"/><rect x="430" y="500" width="28" height="38"/><rect x="165" y="510" width="28" height="38"/><rect x="605" y="545" width="28" height="38"/><rect x="865" y="490" width="28" height="38"/></g>`),
+      wrap(800, 960, `<rect width="800" height="960" fill="#e4d2f3"/><path d="M250 470h300l-40 350H290Z" fill="#6b3fa0"/><path d="M240 440h320v60H240Z" fill="#4b2c7d"/><g fill="none" stroke="#7c58b8" stroke-width="10"><path d="M400 440V190M400 440Q330 330 230 290M400 440Q480 330 590 280"/></g><g fill="#9a7bd0"><path d="M400 90q80 90 0 200q-80-110 0-200"/><path d="M170 240q130-10 170 110q-130 10-170-110"/><path d="M640 220q-130-10-170 120q130 10 170-120"/></g>`)
+    ],
+    abstract: [
+      wrap(800, 800, `<rect width="800" height="800" fill="#f3ebfb"/><path d="M0 0h420a420 420 0 0 1-420 420Z" fill="#b79ce0"/><path d="M800 800H330a470 470 0 0 1 470-470Z" fill="#5b3a8f"/><circle cx="440" cy="390" r="135" fill="#e2bfea"/><path d="M90 700 700 110" stroke="#2e1a47" stroke-width="7"/>`),
+      wrap(800, 1060, `<rect width="800" height="1060" fill="#cdbbeb"/><g fill="none" stroke-linecap="round" stroke-width="92"><path d="M110 210Q360 40 690 230" stroke="#f3e6fa"/><path d="M110 400Q400 230 690 430" stroke="#9576cc"/><path d="M110 600Q330 760 690 610" stroke="#4b2c7d"/><path d="M110 820Q430 980 690 800" stroke="#e0b6e6"/></g>`)
+    ]
+  };
+  const seen = {};
+  const works = MY_ARTWORK.filter(Boolean).map(w => {
+    const type = TYPES[w.type] ? w.type : "painting";
+    const n = seen[type] = (seen[type] || 0) + 1;
+    return {
+      type, title: w.title || "Untitled", details: w.details || "", file: w.file || "",
+      src: w.file ? encodeURI(w.file) : SAMPLES[type][(n - 1) % 2]
+    };
+  });
+  const picture = w => {
+    const img = make("img");
+    img.alt = w.title;
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.replaceWith(make("span", "missing",
+      `Can't find a picture named "${w.file}". Check that it's uploaded and the name matches exactly.`)));
+    img.src = w.src;
+    return img;
+  };
+
+  /* ---------- details used across the pages ---------- */
+  $$("[data-tagline]").forEach(n => { n.textContent = me.tagline || ""; });
+  const links = {
+    instagram: clean(me.instagram) && "https://www.instagram.com/" + clean(me.instagram) + "/",
+    youtube: clean(me.youtube) && "https://www.youtube.com/@" + clean(me.youtube),
+    email: clean(me.email) && "mailto:" + clean(me.email)
+  };
+  $$("[data-link]").forEach(a => {
+    const k = a.dataset.link;
+    if (!links[k]) { (a.closest("li") || a).remove(); return; }
+    a.href = links[k];
+    if (k !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+    const h = $("[data-handle]", a);
+    if (h) h.textContent = k === "email" ? clean(me.email) : "@" + clean(me[k]);
+  });
+
+  /* ---------- about ---------- */
+  const about = $("#about-text");
+  if (about) {
+    [].concat(me.about || []).forEach(t => about.append(make("p", "", t)));
+    $("#about-photo").append(picture(me.photo
+      ? { title: "Ruchi", file: me.photo, src: encodeURI(me.photo) }
+      : works[0] || { title: "Sample artwork", src: SAMPLES.painting[0] }));
+  }
+
+  /* ---------- home: one picture for each kind of art ---------- */
+  $$("[data-cover]").forEach(n => {
+    const type = n.dataset.cover;
+    n.append(picture(works.find(w => w.type === type) || { title: TYPES[type], src: SAMPLES[type][0] }));
+  });
+
+  /* ---------- gallery ---------- */
+  const grid = $("#grid");
+  if (grid) {
+    const filters = $$("[data-filter]");
+    const box = $("#viewer");
+    let shown = [], at = 0;
+
+    const open = i => {
+      at = (i + shown.length) % shown.length;
+      const w = shown[at];
+      $("#viewer-picture").replaceChildren(picture(w));
+      $("#viewer-title").textContent = w.title;
+      $("#viewer-details").textContent = w.details;
+      if (!box.open) box.showModal();
+    };
+    const show = type => {
+      if (!TYPES[type]) type = "all";
+      filters.forEach(f => f.dataset.filter === type
+        ? f.setAttribute("aria-current", "true") : f.removeAttribute("aria-current"));
+      shown = works.filter(w => type === "all" || w.type === type);
+      grid.replaceChildren(...shown.map((w, i) => {
+        const b = make("button", "work");
+        b.type = "button";
+        const cap = make("span", "caption");
+        cap.append(make("strong", "", w.title), make("span", "", w.details));
+        b.append(picture(w), cap);
+        b.addEventListener("click", () => open(i));
+        return b;
+      }));
+      if (!shown.length) grid.append(make("p", "", "New pieces are on the way."));
+    };
+    const fromAddress = () => show(location.hash.slice(1));
+    window.addEventListener("hashchange", fromAddress);
+    fromAddress();
+
+    $("#previous").addEventListener("click", () => open(at - 1));
+    $("#next").addEventListener("click", () => open(at + 1));
+    $("#close").addEventListener("click", () => box.close());
+    box.addEventListener("click", e => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") open(at - 1);
+      if (e.key === "ArrowRight") open(at + 1);
+    });
+  }
+
+  /* ---------- videos: the player loads only when someone taps ---------- */
+  const PLAY_HERE = true;
+  const shelf = $("#videos");
+  if (shelf) {
+    const list = typeof MY_VIDEOS === "undefined" ? [] : MY_VIDEOS.filter(Boolean);
+    list.forEach(v => {
+      const id = (String(v.link).match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/) || [])[1];
+      const item = make("div", "video");
+      if (!id) {
+        item.append(make("p", "missing", `The link for "${v.title}" doesn't look like a YouTube video link. Copy it again from YouTube's Share button.`));
+        shelf.append(item);
+        return;
+      }
+      const a = make("a");
+      a.href = "https://www.youtube.com/watch?v=" + id;
+      a.target = "_blank";
+      a.rel = "noopener";
+      const frame = make("span", "frame");
+      const img = make("img");
+      img.alt = "";
+      img.src = v.picture ? encodeURI(v.picture) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      frame.append(img, make("span", "play"));
+      a.append(frame, make("span", "video-title", v.title));
+      a.setAttribute("aria-label", "Play video: " + v.title);
+      if (PLAY_HERE) a.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        const player = make("iframe", "frame");
+        player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+        player.title = v.title;
+        player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        player.allowFullscreen = true;
+        player.referrerPolicy = "strict-origin-when-cross-origin";
+        a.replaceWith(player, make("span", "video-title", v.title));
+        player.focus();
+      });
+      item.append(a);
+      shelf.append(item);
+    });
+  }
+
+  /* ---------- home: the page you can paint on ---------- */
+  const canvas = $("#paint");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const COLORS = ["#c6b2ea", "#b096de", "#e0c0ec", "#a9a0e6"];
+    let W = 0, H = 0, strokes = [], live = null;
+
+    // Mixes a paint color with the canvas color, so overlaps stay smooth.
+    const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+    const BASE = rgb("#e9e1f8");
+    const tint = (c, amount) => "rgb(" + rgb(c).map((v, i) => Math.round(BASE[i] + (v - BASE[i]) * amount)).join(",") + ")";
+
+    // Many fine lines side by side look like the bristles of a brush.
+    const segment = (s, i) => {
+      const a = s.points[i - 1], b = s.points[i];
+      const x1 = a[0] * W, y1 = a[1] * H, x2 = b[0] * W, y2 = b[1] * H;
+      const n = 26, size = s.size * (0.6 + 0.8 * b[2]);
+      ctx.lineCap = "round";
+      for (let k = 0; k < n; k++) {
+        const r = Math.abs(Math.sin((k + 1) * 78.233 + s.seed) * 43758.5) % 1;
+        if (r < 0.12) continue;
+        const off = (k / (n - 1) - 0.5) * size;
+        ctx.strokeStyle = tint(s.color, 0.4 + r * 0.6);
+        ctx.lineWidth = size / n * (0.6 + r * 1.1);
+        ctx.beginPath();
+        ctx.moveTo(x1 + off * 0.35, y1 + off);
+        ctx.lineTo(x2 + off * 0.35, y2 + off);
+        ctx.stroke();
+      }
+    };
+    const redraw = () => {
+      ctx.clearRect(0, 0, W, H);
+      strokes.forEach(s => { for (let i = 1; i < s.points.length; i++) segment(s, i); });
+    };
+    const curve = (color, size, seed, f) => {
+      const points = [];
+      for (let t = 0; t <= 1.0001; t += 1 / 60) points.push([...f(t), 0.5]);
+      return { color, size, seed, points };
+    };
+    const fit = () => {
+      const r = canvas.getBoundingClientRect();
+      if (r.width === W && r.height === H) return;
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      const first = !W;
+      W = r.width; H = r.height;
+      canvas.width = W * d; canvas.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      if (first) {
+        const z = Math.min(W, 1100) / 1100;
+        strokes = [
+          curve(COLORS[2], 90 * z + 26, 3, t => [0.42 + t * 0.52, 0.30 - Math.sin(t * 3.1) * 0.14]),
+          curve(COLORS[0], 130 * z + 30, 1, t => [0.30 + t * 0.64, 0.50 + Math.sin(t * 5.2) * 0.12]),
+          curve(COLORS[1], 70 * z + 20, 7, t => [0.56 + t * 0.36, 0.76 - Math.sin(t * 2.6) * 0.09])
+        ];
+      }
+      redraw();
+    };
+    const spot = e => {
+      const r = canvas.getBoundingClientRect();
+      return [(e.clientX - r.left) / W, (e.clientY - r.top) / H,
+        e.pointerType === "pen" ? e.pressure : 0.5];
+    };
+    canvas.addEventListener("pointerdown", e => {
+      canvas.setPointerCapture(e.pointerId);
+      live = { color: COLORS[strokes.length % COLORS.length], size: Math.max(34, Math.min(W * 0.06, 64)),
+        seed: strokes.length * 5 + 2, points: [spot(e)] };
+      strokes.push(live);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!live) return;
+      const p = spot(e), q = live.points[live.points.length - 1];
+      if (Math.hypot((p[0] - q[0]) * W, (p[1] - q[1]) * H) < 3) return;
+      live.points.push(p);
+      segment(live, live.points.length - 1);
+    });
+    ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, () => { live = null; }));
+    $("#clear").addEventListener("click", () => { strokes = []; redraw(); });
+    new ResizeObserver(fit).observe(canvas);
+    fit();
+  }
+})();
