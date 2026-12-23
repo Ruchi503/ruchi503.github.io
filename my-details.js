@@ -69,6 +69,12 @@ const MY_ARTWORK = [
     details: "Digital illustration"
   },
   {
+    file: "snowy-castle.jpg",
+    title: "Christmas tree and snowy castle",
+    type: "digital",
+    details: "Digital illustration"
+  },
+  {
     file: "building.jpg",
     title: "Building at sunset",
     type: "painting",
