@@ -57,6 +57,12 @@ const MY_ARTWORK = [
     details: "Digital illustration"
   },
   {
+    file: "ice-skating.jpg",
+    title: "Me and my brother ice skating",
+    type: "digital",
+    details: "Digital illustration, made in Procreate"
+  },
+  {
     file: "swirls.jpg",
     title: "Lavender swirls",
     type: "abstract",
