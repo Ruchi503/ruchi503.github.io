@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Videos */
 #videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); margin-top: 2.25rem; }
-.video:first-child { grid-column: 1 / -1; }
+#videos .video:first-child { grid-column: 1 / -1; }
 .video a { display: block; color: var(--ink); text-decoration: none; }
 .frame { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); overflow: hidden; }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
@@ -92,10 +92,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .play::after { content: ""; position: absolute; left: 39%; top: 30%; border: solid transparent; border-width: .7rem 0 .7rem 1.15rem; border-left-color: #fff; }
 .video a:hover .play { background: var(--ink); }
 .video-title { display: block; margin-top: .75rem; font-weight: 600; line-height: 1.35; }
-.video:first-child .video-title { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
+#videos .video:first-child .video-title { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.2 "Yeseva One", "Didot", Georgia, serif; }
+#more-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); margin-top: 1.5rem; }
+.more-videos { margin-top: 3.5rem; }
+.more-videos[hidden] { display: none; }
+.more-videos h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
 #videos.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.pairs .video:first-child { grid-column: auto; }
-.pairs .video:first-child .video-title { font: inherit; font-weight: 600; line-height: 1.35; }
+#videos.pairs .video:first-child { grid-column: auto; }
+#videos.pairs .video:first-child .video-title { font: inherit; font-weight: 600; line-height: 1.35; }
 .watch { padding-top: 0; }
 .watch h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
 .more { margin: 2.5rem 0 0; }
@@ -134,7 +138,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 640px) {
   .kinds, .about { grid-template-columns: 1fr; }
   .kinds { gap: 2.5rem; }
-  #videos, #videos.pairs { grid-template-columns: minmax(0, 1fr); }
+  #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
   .top nav { gap: .75rem; font-size: 1.0625rem; }
   .canvas { height: 58svh; min-height: 21rem; }
 }

@@ -43,8 +43,9 @@ const MY_DETAILS = {
 
 
 /* =====================================================
-   YOUR VIDEOS
-   The first one is shown large. To add another, copy a
+   YOUR FAVORITE VIDEOS
+   Your newest YouTube videos show up by themselves.
+   These are your picks, shown below them. To add one, copy a
    whole { ... } block, including the comma after it.
 
    link:     the video's YouTube link (tap Share, then Copy)

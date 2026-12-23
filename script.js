@@ -271,13 +271,26 @@
   const PLAY_HERE = true;
   const shelf = $("#videos");
   if (shelf) {
-    const list = typeof MY_VIDEOS === "undefined" ? [] : MY_VIDEOS.filter(Boolean);
-    list.forEach(v => {
-      const id = (String(v.link).match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/) || [])[1];
+    const videoId = v => (String(v.link).match(/(?:v=|youtu\.be\/|shorts\/|live\/|embed\/)([\w-]{11})/) || [])[1];
+    const picks = typeof MY_VIDEOS === "undefined" ? [] : MY_VIDEOS.filter(Boolean);
+
+    // The newest videos from YouTube. A helper on GitHub refreshes this list every hour.
+    let newest = [];
+    for (const place of ["https://raw.githubusercontent.com/Ruchi503/ruchi503.github.io/main/videos.json", "videos.json"]) {
+      try {
+        const reply = await fetch(place, { cache: "no-cache" });
+        if (!reply.ok) continue;
+        newest = (await reply.json()).videos.filter(videoId);
+        if (newest.length) break;
+      } catch (e) { /* try the next one */ }
+    }
+
+    const addVideo = (place, v) => {
+      const id = videoId(v);
       const item = make("div", "video");
       if (!id) {
         item.append(make("p", "missing", `The link for "${v.title}" doesn't look like a YouTube video link. Copy it again from YouTube's Share button.`));
-        shelf.append(item);
+        place.append(item);
         return;
       }
       const a = make("a");
@@ -287,7 +300,15 @@
       const frame = make("span", "frame");
       const img = make("img");
       img.alt = "";
-      img.src = v.picture ? encodeURI(v.picture) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      if (v.picture) img.src = encodeURI(v.picture);
+      else {
+        // The sharp cover, or the smaller one when YouTube hasn't made it yet.
+        const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        const swap = () => { if (img.src !== small && img.naturalWidth < 200) img.src = small; };
+        img.addEventListener("load", swap);
+        img.addEventListener("error", swap);
+        img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+      }
       frame.append(img, make("span", "play"));
       a.append(frame, make("span", "video-title", v.title));
       a.setAttribute("aria-label", "Play video: " + v.title);
@@ -304,8 +325,17 @@
         player.focus();
       });
       item.append(a);
-      shelf.append(item);
-    });
+      place.append(item);
+    };
+    const more = $("#more-videos");
+    if (newest.length) newest.slice(0, more ? 7 : 4).forEach(v => addVideo(shelf, v));
+    else picks.forEach(v => addVideo(shelf, v));
+    if (more && newest.length) {
+      const shown = newest.slice(0, 7).map(videoId);
+      const rest = picks.filter(v => !shown.includes(videoId(v)));
+      rest.forEach(v => addVideo(more, v));
+      more.parentNode.hidden = !rest.length;
+    }
   }
 
   /* ---------- home: the page you can paint on ---------- */
