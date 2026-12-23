@@ -18,7 +18,7 @@
   }
 
   const me = MY_DETAILS;
-  const TYPES = { painting: "Paintings and drawings", digital: "Digital illustrations", abstract: "Abstract art" };
+  const TYPES = { painting: "Paintings and drawings", digital: "Digital illustrations", indian: "Indian designs", abstract: "Abstract art" };
   const clean = v => String(v || "").trim().replace(/^@/, "");
 
   /* ---------- sample pictures, shown until real ones are added ---------- */
@@ -38,6 +38,7 @@
       wrap(800, 1060, `<rect width="800" height="1060" fill="#cdbbeb"/><g fill="none" stroke-linecap="round" stroke-width="92"><path d="M110 210Q360 40 690 230" stroke="#f3e6fa"/><path d="M110 400Q400 230 690 430" stroke="#9576cc"/><path d="M110 600Q330 760 690 610" stroke="#4b2c7d"/><path d="M110 820Q430 980 690 800" stroke="#e0b6e6"/></g>`)
     ]
   };
+  SAMPLES.indian = SAMPLES.digital;
   const seen = {};
   const works = MY_ARTWORK.filter(Boolean).map(w => {
     const type = TYPES[w.type] ? w.type : "painting";

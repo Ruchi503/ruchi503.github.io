@@ -35,7 +35,7 @@ const MY_DETAILS = {
 
    file:     the picture's exact name, such as "sunset.jpg"
              (capital letters matter)
-   type:     "painting", "digital" or "abstract"
+   type:     "painting", "digital", "indian" or "abstract"
 
    details:  what it's made with
 
@@ -53,7 +53,7 @@ const MY_ARTWORK = [
   {
     file: "petal-mandala.jpg",
     title: "Petal mandala",
-    type: "digital",
+    type: "indian",
     details: "Digital illustration"
   },
   {
@@ -107,7 +107,7 @@ const MY_ARTWORK = [
   {
     file: "pinwheel-mandala.jpg",
     title: "Pinwheel mandala",
-    type: "digital",
+    type: "indian",
     details: "Digital illustration"
   },
   {
@@ -119,7 +119,7 @@ const MY_ARTWORK = [
   {
     file: "citrus-mandala.jpg",
     title: "Citrus mandala",
-    type: "digital",
+    type: "indian",
     details: "Digital illustration"
   },
   {
