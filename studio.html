@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Ruchi's studio</title>
+  <link rel="apple-touch-icon" href="studio-icon.png">
+  <link rel="icon" href="studio-icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="index.html">Ruchi</a>
+    <nav aria-label="Main">
+      <a href="gallery.html">See the gallery</a>
+    </nav>
+  </header>
+
+  <main class="page studio">
+    <h1>Studio</h1>
+    <p id="status" class="status" role="status" hidden></p>
+
+    <section id="locked" hidden>
+      <p>This page adds art to your website. It needs your key the first time you use it on a device.</p>
+      <h2>Make your key</h2>
+      <ol>
+        <li><a id="make-key" target="_blank" rel="noopener">Open the key page on GitHub</a>. Most of it is filled in for you.</li>
+        <li>Under Repository access, choose <b>Only select repositories</b>. Then pick <b>ruchi503.github.io</b>.</li>
+        <li>Tap <b>Generate token</b> at the bottom, and confirm if it asks.</li>
+        <li>Copy the key. It starts with <b>github_pat_</b>.</li>
+      </ol>
+      <form id="key-form">
+        <label for="who">GitHub name</label>
+        <input id="who" type="text" value="Ruchi503" autocomplete="username" readonly>
+        <label for="key">Your key</label>
+        <input id="key" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+        <button class="main" type="submit">Open my studio</button>
+      </form>
+      <p>Treat the key like a password. Paste it here and nowhere else, and only on your own device.</p>
+    </section>
+
+    <div id="open" hidden>
+      <section>
+        <h2>Add art</h2>
+        <label class="pick" for="photos">Choose photos</label>
+        <input id="photos" type="file" accept="image/*" multiple>
+        <form id="new-form">
+          <div id="new"></div>
+          <button class="main" id="add" type="submit" hidden>Add to my website</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Your art</h2>
+        <p>Tap a piece to change it. The first piece of each kind is the one on your home page.</p>
+        <div id="pieces"></div>
+      </section>
+
+      <p><button class="plain" id="forget" type="button">Remove my key from this device</button></p>
+    </div>
+  </main>
+
+  <datalist id="materials">
+    <option value="Digital illustration, made in Procreate"></option>
+    <option value="Digital illustration"></option>
+    <option value="Marker on paper"></option>
+    <option value="Paint on canvas"></option>
+    <option value="Oil pastel on paper"></option>
+  </datalist>
+  <script src="studio.js?v=2"></script>
+</body>
+</html>

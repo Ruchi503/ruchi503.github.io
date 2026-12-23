@@ -1,5 +1,5 @@
 /* This file makes the website work. You don't need to change it. */
-(function () {
+(async function () {
   "use strict";
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -11,7 +11,7 @@
   };
 
   // A typing slip in my-details.js stops it loading, so say so plainly.
-  if (typeof MY_DETAILS === "undefined" || typeof MY_ARTWORK === "undefined") {
+  if (typeof MY_DETAILS === "undefined") {
     document.body.prepend(make("p", "notice",
       "my-details.js has a small typing mistake, so your details can't load. Check for a missing quote mark or comma near your last change."));
     return;
@@ -40,7 +40,18 @@
   };
   SAMPLES.indian = SAMPLES.digital;
   const seen = {};
-  const works = MY_ARTWORK.filter(Boolean).map(w => {
+  // The artwork list is always checked for changes, so new pieces show right away.
+  let artwork = [];
+  if ($("#grid") || $("[data-cover]") || ($("#about-photo") && !me.photo)) {
+    try {
+      const reply = await fetch("artwork.json", { cache: "no-cache" });
+      if (!reply.ok) throw new Error(reply.status);
+      artwork = await reply.json();
+    } catch (e) {
+      document.body.prepend(make("p", "notice", "The artwork didn't load. Check your internet connection and refresh the page."));
+    }
+  }
+  const works = artwork.filter(Boolean).map(w => {
     const type = TYPES[w.type] ? w.type : "painting";
     const n = seen[type] = (seen[type] || 0) + 1;
     return {
@@ -93,6 +104,14 @@
   const grid = $("#grid");
   if (grid) {
     const filters = $$("[data-filter]");
+    // Only shows on a device where the studio has been opened.
+    try {
+      if (localStorage.getItem("ruchi-studio-key")) {
+        const add = make("a", "", "Add art");
+        add.href = "studio.html";
+        filters[0].parentNode.append(add);
+      }
+    } catch (e) { /* no link */ }
     const box = $("#viewer");
     let shown = [], at = 0;
 

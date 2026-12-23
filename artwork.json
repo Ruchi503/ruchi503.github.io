@@ -1,0 +1,92 @@
+[
+  {
+    "file": "christmas-tree.jpg",
+    "title": "Christmas tree with a bow",
+    "type": "painting",
+    "details": "Paint on canvas"
+  },
+  {
+    "file": "petal-mandala.jpg",
+    "title": "Petal mandala",
+    "type": "indian",
+    "details": "Digital illustration"
+  },
+  {
+    "file": "ice-skating.jpg",
+    "title": "Me and my brother ice skating",
+    "type": "digital",
+    "details": "Digital illustration, made in Procreate"
+  },
+  {
+    "file": "swirls.jpg",
+    "title": "Lavender swirls",
+    "type": "abstract",
+    "details": "Digital illustration"
+  },
+  {
+    "file": "snowy-castle.jpg",
+    "title": "Christmas tree and snowy castle",
+    "type": "digital",
+    "details": "Digital illustration"
+  },
+  {
+    "file": "building.jpg",
+    "title": "Building at sunset",
+    "type": "painting",
+    "details": "Marker on paper"
+  },
+  {
+    "file": "striped-flower.jpg",
+    "title": "Striped flower",
+    "type": "abstract",
+    "details": "Marker on paper"
+  },
+  {
+    "file": "birthday-mandala.jpg",
+    "title": "Birthday mandala",
+    "type": "digital",
+    "details": "Digital illustration"
+  },
+  {
+    "file": "forest.jpg",
+    "title": "Purple forest",
+    "type": "abstract",
+    "details": "Marker on paper"
+  },
+  {
+    "file": "cafe.jpg",
+    "title": "Starbucks during the holidays",
+    "type": "painting",
+    "details": "Marker on paper"
+  },
+  {
+    "file": "pinwheel-mandala.jpg",
+    "title": "Pinwheel mandala",
+    "type": "indian",
+    "details": "Digital illustration"
+  },
+  {
+    "file": "circles.jpg",
+    "title": "Circles and flowers",
+    "type": "abstract",
+    "details": "Marker on paper"
+  },
+  {
+    "file": "citrus-mandala.jpg",
+    "title": "Citrus mandala",
+    "type": "indian",
+    "details": "Digital illustration"
+  },
+  {
+    "file": "sketchbook-tree.jpg",
+    "title": "Sketchbook trees",
+    "type": "painting",
+    "details": "Marker on paper"
+  },
+  {
+    "file": "tree-with-lights.jpg",
+    "title": "Tree with lights",
+    "type": "digital",
+    "details": "Digital illustration"
+  }
+]

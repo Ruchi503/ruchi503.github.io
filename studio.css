@@ -1,0 +1,39 @@
+/* The studio page only. */
+.studio { max-width: 60rem; }
+.studio section { margin-top: 2.5rem; }
+.studio h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.studio li { margin: .5rem 0; }
+[hidden] { display: none !important; }
+label { display: block; margin: 1rem 0 .35rem; font-weight: 600; }
+input[type=text], input[type=password], select {
+  width: 100%; min-height: 3rem; padding: .5rem .85rem; font: inherit; color: inherit;
+  background: #fff; border: 2px solid var(--lavender); border-radius: .35rem;
+}
+input[readonly] { background: var(--mist); }
+#key-form { max-width: 30rem; }
+.main, .pick {
+  display: inline-block; min-height: 3rem; margin: 1.5rem 0 0; padding: .7rem 1.5rem;
+  font: inherit; font-weight: 600; color: #fff; background: var(--violet); border: 0; border-radius: .35rem; cursor: pointer;
+}
+.main:hover, .pick:hover { background: var(--ink); }
+.main:disabled { opacity: .55; cursor: default; }
+#photos { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#photos:focus-visible { outline: none; }
+.pick:has(+ #photos:focus-visible) { outline: 3px solid var(--violet); outline-offset: 4px; }
+.status { padding: 1rem 1.25rem; background: var(--mist); border-radius: .35rem; }
+.status.problem { background: var(--plum); color: #fff; }
+.card { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0; border-bottom: 2px solid var(--lavender); }
+.card > img { width: 100%; }
+.card label:first-child { margin-top: 0; }
+#pieces { border-top: 2px solid var(--lavender); margin-top: 1.25rem; }
+#pieces details { border-bottom: 2px solid var(--lavender); }
+#pieces summary { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; padding: .75rem 0; cursor: pointer; list-style: none; }
+#pieces summary::-webkit-details-marker { display: none; }
+#pieces summary:hover { background: var(--mist); }
+#pieces summary img, #pieces summary .blank { width: 4.5rem; height: 4.5rem; object-fit: cover; background: var(--mist); }
+#pieces summary b, #pieces summary small { display: block; line-height: 1.35; }
+#pieces summary small { font-size: 1rem; color: var(--plum); }
+#pieces form { padding: 0 0 1.5rem; max-width: 34rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
+.row .plain { margin-top: 1.5rem; }
+@media (max-width: 640px) { .card { grid-template-columns: 1fr; } .card > img { max-width: 14rem; } }
