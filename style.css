@@ -101,6 +101,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .more { margin: 2.5rem 0 0; }
 
 /* Contact */
+.write { max-width: 38rem; margin-top: 1.5rem; }
+.write[hidden], .sent[hidden] { display: none; }
+.write p { margin: 0; }
+.write label { display: block; margin: 1.1rem 0 .35rem; font-weight: 600; }
+.write input:not(.trap), .write textarea {
+  display: block; width: 100%; min-height: 3rem; padding: .65rem .85rem; font: inherit; color: inherit;
+  background: #fff; border: 2px solid var(--lavender); border-radius: .35rem;
+}
+.write textarea { resize: vertical; }
+.write .trap { position: absolute; left: -9999px; }
+.write button { margin-top: 1.5rem; min-height: 3rem; padding: .7rem 1.5rem; font-weight: 600; color: #fff; background: var(--violet); border: 0; border-radius: .35rem; }
+.write button:hover { background: var(--ink); }
+.write button:disabled { opacity: .6; cursor: default; }
+.sent { max-width: 38rem; margin: 1.5rem 0 0; padding: 1rem 1.25rem; background: var(--mist); border-radius: .35rem; }
 .ways { list-style: none; padding: 0; margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
 .ways a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding: 1.25rem 0; border-top: 2px solid var(--lavender); color: var(--ink); text-decoration: none; }
 .ways li:last-child a { border-bottom: 2px solid var(--lavender); }

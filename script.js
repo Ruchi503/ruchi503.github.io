@@ -98,6 +98,42 @@
     play();
   }
 
+  /* ---------- the message form ---------- */
+  const write = $("#write");
+  if (write && clean(me.messages)) {
+    const sent = $("#sent"), send = $("button", write);
+    write.hidden = false;
+    write.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = write.elements;
+      send.disabled = true;
+      send.textContent = "Sending";
+      sent.hidden = true;
+      try {
+        const reply = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: clean(me.messages),
+            subject: "New message from your website",
+            from_name: "Ruchi's website",
+            name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(),
+            botcheck: f.botcheck.checked
+          })
+        });
+        const result = await reply.json();
+        if (!reply.ok || !result.success) throw new Error();
+        write.hidden = true;
+        sent.textContent = "Thank you! Your message is on its way to Ruchi.";
+      } catch (err) {
+        sent.textContent = "Your message didn't send. Check your connection and try again, or write to me on Instagram.";
+      }
+      sent.hidden = false;
+      send.disabled = false;
+      send.textContent = "Send message";
+    });
+  }
+
   /* ---------- sample pictures, shown until real ones are added ---------- */
   const wrap = (w, h, body) => "data:image/svg+xml," + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`);

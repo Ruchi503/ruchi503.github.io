@@ -16,6 +16,10 @@ const MY_DETAILS = {
   instagram: "artsensegirl",
   youtube: "artsensegirl",
 
+  // The access key for your message form, from web3forms.com.
+  // This one is safe to be public. Leave it as "" to hide the form.
+  messages: "",
+
   // Your shop's web address, without https://
   shop: "zaveco.printify.me",
 
