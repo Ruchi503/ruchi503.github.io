@@ -376,7 +376,7 @@
       if (!shown.length) grid.append(make("p", "", "New pieces are on the way."));
     };
     // Tells search engines what each picture is. Always matches the gallery.
-    const site = "https://ruchi503.github.io/";
+    const site = "https://www.zahvy.com/";
     const facts = make("script");
     facts.type = "application/ld+json";
     facts.textContent = JSON.stringify({

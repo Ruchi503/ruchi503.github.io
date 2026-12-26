@@ -46,7 +46,7 @@ const MY_DETAILS = {
 
 
 /* Your artwork is not in this file. Add and change it on your
-   studio page: https://ruchi503.github.io/studio.html */
+   studio page: https://www.zahvy.com/studio.html */
 
 
 /* =====================================================
