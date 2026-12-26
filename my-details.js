@@ -38,8 +38,9 @@ const MY_DETAILS = {
 
   // Your About Me text. Each line in quotes is one paragraph.
   about: [
-    "I'm Ruchi, the artist behind ArtSense. I make paintings, digital illustrations and abstract art.",
-    "I share my work on Instagram and YouTube. Come and say hello."
+    "I'm Ruchi, the artist behind ArtSense. I've been making art since I was little, and I mainly started with mandalas.",
+    "Art feels like my love language. I love spreading the joy that surrounds it.",
+    "I make paintings, digital illustrations and abstract art. I share my work on Instagram and YouTube. Come and say hello."
   ]
 };
 
