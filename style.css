@@ -157,7 +157,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bottom :focus-visible { outline-color: var(--lavender); }
 .notice { margin: 0; padding: 1rem var(--edge); background: var(--plum); color: #fff; }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .top nav { order: 2; margin-left: 0; width: 100%; }
 }
 @media (max-width: 640px) {
