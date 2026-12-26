@@ -251,7 +251,8 @@
     const k = a.dataset.link;
     if (!links[k]) { (a.closest("li") || a).remove(); return; }
     a.href = links[k];
-    if (k !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+    // The shop opens in the same tab, so the back arrow returns here.
+    if (k !== "email" && k !== "shop") { a.target = "_blank"; a.rel = "noopener"; }
     const h = $("[data-handle]", a);
     if (h) h.textContent = k === "shop" ? "Shop my designs" : k === "email" ? clean(me.email) : "@" + clean(me[k]);
   });
