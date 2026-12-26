@@ -58,6 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .page { padding: clamp(2.5rem, 7vw, 5rem) var(--edge) clamp(4rem, 9vw, 7rem); }
 .about { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .about img { width: 100%; }
+#about-photo img { aspect-ratio: 1; object-fit: cover; border-radius: clamp(1.75rem, 4vw, 3rem); }
 #about-text { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.55; max-width: 34em; margin: 1.75rem 0; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; list-style: none; padding: 0; margin: 0; }
 .links a { display: inline-block; padding: .5rem 0; }
