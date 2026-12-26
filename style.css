@@ -71,10 +71,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .work { break-inside: avoid; margin: 0 0 2.5rem; padding-bottom: 1px; cursor: pointer; }
 .work button { display: block; width: 100%; padding: 0; border: 0; background: none; }
 .work img { width: 100%; }
-.caption { display: block; margin-top: .7rem; line-height: 1.4; }
+.caption { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-top: .7rem; line-height: 1.4; }
 .caption span { display: block; }
 .caption h3, #viewer-title, h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 .caption span, #viewer-details { color: var(--plum); }
+.heart, .work .heart { display: inline-flex; align-items: center; gap: .3rem; width: auto; min-width: 2.75rem; min-height: 2.75rem; margin: -.45rem 0 0; padding: 0 .25rem; justify-content: flex-end; flex: none; background: none; border: 0; color: var(--violet); }
+.heart path { fill: transparent; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+@media (hover: hover) { .heart:not(.loved):hover path { fill: var(--lavender); } }
+.heart.loved path { fill: currentColor; }
+.heart.loved { cursor: default; }
+.viewer-foot .heart { margin: 0; }
 .missing { display: block; padding: 2rem 1.25rem; background: var(--mist); }
 
 #viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 1rem var(--edge); background: var(--page); color: var(--ink); }

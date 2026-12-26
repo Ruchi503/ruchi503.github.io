@@ -224,6 +224,65 @@
     n.append(picture(works.find(w => w.type === type) || { title: TYPES[type], src: SAMPLES[type][0] }));
   });
 
+  /* ---------- hearts: a free counter keeps the totals, one for each picture ---------- */
+  const COUNTER = "https://abacus.jasoncameron.dev/";
+  const totals = {}, hearts = {}, asked = {}, sending = {};
+  let loved = [];
+  try { loved = JSON.parse(localStorage.getItem("ruchi-hearts")) || []; } catch (e) { /* none yet */ }
+  const heartKey = w => w.file.replace(/\.\w+$/, "").replace(/[^\w.-]/g, "-").slice(0, 60);
+  const count = async (what, key) => {
+    const reply = await fetch(COUNTER + what + "/ruchi503.github.io/" + key, { cache: "no-store", referrerPolicy: "no-referrer" });
+    if (reply.status === 404) return 0;   // nobody has tapped it yet
+    if (!reply.ok) throw new Error(reply.status);
+    return (await reply.json()).value;
+  };
+  const paintHearts = key => (hearts[key] || []).forEach(h => {
+    const mine = loved.includes(key);
+    h.classList.toggle("loved", mine);
+    h.setAttribute("aria-pressed", mine);
+    h.lastChild.textContent = totals[key] || "";
+    h.setAttribute("aria-label", (mine ? "You liked " : "Like ") + h.dataset.title
+      + (totals[key] ? ", " + totals[key] + (totals[key] === 1 ? " like" : " likes") : ""));
+  });
+  const askTotal = key => {
+    if (asked[key]) return;
+    asked[key] = true;
+    count("get", key).then(n => { totals[key] = Math.max(n, totals[key] || 0); paintHearts(key); })
+      .catch(() => { asked[key] = false; });
+  };
+  const seenHearts = "IntersectionObserver" in window && new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { seenHearts.unobserve(e.target); askTotal(e.target.dataset.key); }
+  }));
+  const heart = w => {
+    const key = heartKey(w), b = make("button", "heart");
+    b.type = "button";
+    b.dataset.key = key;
+    b.dataset.title = w.title;
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20.3C5.6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.6 6.7-9 11.4Z"/></svg><span></span>';
+    hearts[key] = (hearts[key] || []).filter(h => h.isConnected).concat(b);
+    b.addEventListener("click", async e => {
+      e.stopPropagation();
+      if (loved.includes(key) || sending[key]) return;
+      sending[key] = true;
+      const before = totals[key] || 0;
+      loved.push(key);
+      totals[key] = before + 1;
+      paintHearts(key);
+      try {
+        totals[key] = await count("hit", key);
+        try { localStorage.setItem("ruchi-hearts", JSON.stringify(loved)); } catch (err) { /* this visit only */ }
+      } catch (err) {
+        loved = loved.filter(k => k !== key);
+        totals[key] = before;
+      }
+      sending[key] = false;
+      paintHearts(key);
+    });
+    paintHearts(key);
+    if (seenHearts) seenHearts.observe(b); else askTotal(key);
+    return b;
+  };
+
   /* ---------- gallery ---------- */
   const grid = $("#grid");
   if (grid) {
@@ -245,6 +304,7 @@
       $("#viewer-picture").replaceChildren(picture(w, true));
       $("#viewer-title").textContent = w.title;
       $("#viewer-details").textContent = w.details;
+      $("#viewer-heart").replaceChildren(...(me.hearts && w.file ? [heart(w)] : []));
       if (!box.open) box.showModal();
     };
     const show = type => {
@@ -257,7 +317,10 @@
         const box = make("div", "work"), b = make("button"), cap = make("div", "caption");
         b.type = "button";
         b.append(picture(w, false, i < 2));
-        cap.append(make("h3", "", w.title), make("span", "", w.details));
+        const words = make("div");
+        words.append(make("h3", "", w.title), make("span", "", w.details));
+        cap.append(words);
+        if (me.hearts && w.file) cap.append(heart(w));
         box.append(b, cap);
         box.addEventListener("click", () => open(i));
         return box;

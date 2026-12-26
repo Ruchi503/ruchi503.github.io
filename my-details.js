@@ -12,6 +12,9 @@ const MY_DETAILS = {
   // Falling snow behind every page: true for on, false for off
   snow: true,
 
+  // A heart people can tap under each artwork: true for on, false for off
+  hearts: true,
+
   // Your usernames, without the @
   instagram: "artsensegirl",
   youtube: "artsensegirl",
