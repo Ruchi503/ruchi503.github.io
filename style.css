@@ -38,6 +38,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top nav a:hover, .filters a:hover { border-color: var(--lavender); }
 .top nav a[aria-current], .filters a[aria-current] { border-color: var(--violet); }
 
+/* The shop link comes after the menu, or beside the name on a phone */
+.shop { order: 1; white-space: nowrap; padding: .6rem 0; color: var(--violet); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+.shop:hover { border-color: var(--lavender); }
+.bag { width: 1.4rem; height: 1.4rem; fill: var(--lavender); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.shop .bag { margin-right: .4rem; vertical-align: -.22em; }
+.bag path:last-child { fill: none; }
+.top nav { margin-left: auto; }
+
 /* Home */
 .canvas { position: relative; height: 66vh; height: 66svh; min-height: 24rem; background: rgb(198 178 234 / .285); overflow: hidden; }
 #paint { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
@@ -153,6 +161,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .kinds { gap: 2.5rem; }
   #shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
-  .top nav { gap: .75rem; font-size: 1.0625rem; }
+  .top nav { gap: .75rem; font-size: 1.0625rem; order: 2; margin-left: 0; width: 100%; }
   .canvas { height: 58svh; min-height: 21rem; }
 }
