@@ -2,6 +2,10 @@
   "month": "2026-12",
   "videos": [
     {
+      "link": "https://www.youtube.com/watch?v=qYbslKwN9g8",
+      "title": "I Created a Website Using Claude & ChatGPT! (So Easy!)"
+    },
+    {
       "link": "https://www.youtube.com/watch?v=J_0GrOJeUuA",
       "title": "A Christmas Painting"
     },
@@ -32,10 +36,6 @@
     {
       "link": "https://www.youtube.com/watch?v=2j_SX8LcHOE",
       "title": "Draw With Me: Cozy Fall Lakeside Porch"
-    },
-    {
-      "link": "https://www.youtube.com/watch?v=-k3bLMqMnQo",
-      "title": "iPadOS 27 : Shortcuts & Safari"
     }
   ],
   "shorts": [
