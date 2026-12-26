@@ -47,16 +47,63 @@
       const many = Math.min(110, Math.round(w * h / 11000));
       if (wide) flakes = Array.from({ length: many }, () => flake(true));
     };
+    // The snow that has landed: one height for each point across the screen.
+    const POINTS = 90, floor = $(".bottom");
+    let pile = new Array(POINTS + 1).fill(0);
+    try {
+      const kept = JSON.parse(sessionStorage.getItem("ruchi-pile"));
+      if (Array.isArray(kept) && kept.length === pile.length && kept.every(n => n >= 0 && n < 200)) pile = kept;
+    } catch (e) { /* starts bare */ }
+    const keepPile = () => {
+      try { sessionStorage.setItem("ruchi-pile", JSON.stringify(pile.map(n => Math.round(n * 10) / 10))); } catch (e) { /* this page only */ }
+    };
+    addEventListener("pagehide", keepPile);
+    const land = f => {
+      const most = Math.min(110, h * 0.13), gap = w / POINTS, wide = 16 + f.size * 3;
+      const deep = Math.max(3, Math.min(6, w / 230)) * (0.6 + f.size / 9);
+      pile.forEach((n, i) => {
+        const away = (i * gap - f.x) / wide;
+        if (Math.abs(away) < 3) pile[i] += deep * Math.exp(-away * away) * Math.max(0, 1 - n / most);
+      });
+      // Steep heaps slide down a little, like real snow.
+      pile = pile.map((n, i) => n * 0.96 + ((pile[i - 1] ?? n) + (pile[i + 1] ?? n)) * 0.02);
+    };
+    const drawPile = ground => {
+      const gap = w / POINTS, paint = pen.createLinearGradient(0, ground - 80, 0, ground);
+      paint.addColorStop(0, "#ffffff");
+      paint.addColorStop(1, "#d6c7f1");
+      pen.globalAlpha = 1;
+      pen.beginPath();
+      pen.moveTo(-9, ground - pile[0]);
+      pile.forEach((n, i) => {
+        const next = pile[i + 1] ?? n;
+        pen.quadraticCurveTo(i * gap, ground - n, (i + 0.5) * gap, ground - (n + next) / 2);
+      });
+      pen.lineTo(w + 9, ground - pile[POINTS]);
+      pen.lineTo(w + 9, ground + 9);
+      pen.lineTo(-9, ground + 9);
+      pen.closePath();
+      pen.fillStyle = paint;
+      pen.fill();
+      pen.strokeStyle = "#c6b2ea";
+      pen.lineWidth = 2;
+      pen.stroke();
+    };
     const step = now => {
       const t = Math.min((now - last) / 1000, 0.05);
       last = now;
       pen.clearRect(0, 0, w, h);
+      // Snow rests on the bottom of the screen, or on the footer once it's in view.
+      const ground = Math.min(h, floor ? floor.getBoundingClientRect().top : h);
+      if (pile.some(n => n > 0.5)) drawPile(ground);
       pen.fillStyle = pen.strokeStyle = "#b9a2e4";
       pen.lineCap = "round";
       flakes.forEach((f, i) => {
         f.y += f.speed * t;
         f.turn += t * 0.6;
-        if (f.y > h + 20) flakes[i] = f = flake(false);
+        const top = ground - (pile[Math.round(f.x / w * POINTS)] || 0);
+        if (f.y > top + 30) flakes[i] = f = flake(true);        // the footer just scrolled up past it
+        else if (f.y > top + 2) { land(f); flakes[i] = f = flake(false); }
         const x = f.x + Math.sin(f.turn) * f.sway;
         pen.globalAlpha = f.alpha;
         pen.beginPath();
