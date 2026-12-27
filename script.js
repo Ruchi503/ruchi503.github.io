@@ -566,7 +566,6 @@
   const canvas = $("#paint");
   if (canvas) {
     const ctx = canvas.getContext("2d");
-    const COLORS = ["#c6b2ea", "#b096de", "#e0c0ec", "#a9a0e6"];
     const PAINTS = { Violet: "#6b3fa0", Lavender: "#b096de", Pink: "#ee7fb8", Red: "#d02a3a", Orange: "#f26b21", Yellow: "#f7c52b",
       Green: "#3c9a57", Blue: "#2b98cf", Ink: "#2e1a47", White: "#ffffff" };
     let W = 0, H = 0, strokes = [], live = null, brush = "paint", color = PAINTS.Violet, scale = 1;
@@ -665,6 +664,7 @@
     const segment = (s, i) => segmentOn(ctx, W, H, s, i);
     const redraw = () => {
       ctx.clearRect(0, 0, W, H);
+      $("#hint").hidden = strokes.length > 0;
       strokes.forEach(s => { for (let i = 1; i < s.points.length; i++) segment(s, i); });
     };
 
@@ -708,27 +708,13 @@
     $("#size").addEventListener("input", e => { scale = +e.target.value; });
     showSamples();
 
-    const curve = (color, size, seed, f) => {
-      const points = [];
-      for (let t = 0; t <= 1.0001; t += 1 / 60) points.push([...f(t), 0.5]);
-      return { color, size, seed, points };
-    };
     const fit = () => {
       const r = canvas.getBoundingClientRect();
       if (r.width === W && r.height === H) return;
       const d = Math.min(window.devicePixelRatio || 1, 2);
-      const first = !W;
       W = r.width; H = r.height;
       canvas.width = W * d; canvas.height = H * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
-      if (first) {
-        const z = Math.min(W, 1100) / 1100;
-        strokes = [
-          curve(COLORS[2], 90 * z + 26, 3, t => [0.42 + t * 0.52, 0.30 - Math.sin(t * 3.1) * 0.14]),
-          curve(COLORS[0], 130 * z + 30, 1, t => [0.30 + t * 0.64, 0.50 + Math.sin(t * 5.2) * 0.12]),
-          curve(COLORS[1], 70 * z + 20, 7, t => [0.56 + t * 0.36, 0.76 - Math.sin(t * 2.6) * 0.09])
-        ];
-      }
       redraw();
     };
     const spot = e => {
@@ -744,6 +730,8 @@
       const p = live.points[0];
       live.points.push([p[0] + 0.6 / W, p[1], p[2]]);
       strokes.push(live);
+      $("#hint").hidden = true;
+      $("#saved").textContent = "";
       segment(live, 1);
     });
     canvas.addEventListener("pointermove", e => {
@@ -756,6 +744,37 @@
     ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, () => { live = null; }));
     $("#clear").addEventListener("click", () => { strokes = []; redraw(); });
     $("#undo").addEventListener("click", () => { strokes.pop(); redraw(); });
+
+    /* Save my drawing: phones and tablets open the share sheet, computers download the picture */
+    const say = words => { $("#saved").textContent = words; };
+    const download = blob => {
+      const a = make("a"), url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = "my-artsense-drawing.png";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      say("Saved. Look for my-artsense-drawing in your downloads.");
+    };
+    $("#save").addEventListener("click", () => {
+      if (!strokes.length) { say("Draw something first, then save it."); return; }
+      const out = make("canvas"), g = out.getContext("2d");
+      out.width = canvas.width; out.height = canvas.height;
+      g.fillStyle = "#e9e1f8";
+      g.fillRect(0, 0, out.width, out.height);
+      g.drawImage(canvas, 0, 0);
+      out.toBlob(async blob => {
+        if (!blob) { say("That didn’t save. Please tap the button again."); return; }
+        const file = new File([blob], "my-artsense-drawing.png", { type: "image/png" });
+        const touch = window.matchMedia("(pointer: coarse)").matches;
+        if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file] }); return; }
+          catch (e) { if (e.name === "AbortError") return; }
+        }
+        download(blob);
+      }, "image/png");
+    });
     new ResizeObserver(fit).observe(canvas);
     fit();
   }

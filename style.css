@@ -88,13 +88,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .label p { margin: .25rem 0 0; line-height: 1.4; color: var(--plum); }
 .room:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 
-.your-turn { position: relative; background: var(--page); }
+.your-turn { display: grid; grid-template: "help do" auto "saved saved" auto "tools tools" auto "canvas canvas" auto / 1fr auto; position: relative; background: var(--page); }
 .canvas { position: relative; height: 62vh; height: 62svh; min-height: 20rem; background: var(--mist); overflow: hidden; }
 #paint { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-.paint-help { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .25rem 2rem; padding: clamp(2.5rem, 7vh, 4.5rem) var(--edge) 1.25rem; }
-.paint-help h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
+.paint-help { padding: clamp(1.25rem, 4vh, 2.25rem) var(--edge) 1.25rem; }
 .paint-help p { margin: .5rem 0 0; }
-.paint-undo { display: flex; gap: 1.5rem; }
+.paint-help { grid-area: help; }
+.tools { grid-area: tools; }
+.canvas { grid-area: canvas; }
+.saved { grid-area: saved; }
+.paint-undo { grid-area: do; align-self: end; padding: 0 var(--edge) 1.25rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.your-turn h1 { font-size: clamp(1.875rem, 3.6vw, 2.75rem); }
+.go { display: inline-block; min-height: 3rem; padding: .7rem 1.5rem; font: inherit; font-weight: 600; line-height: 1.5; color: #fff; background: var(--violet); border: 0; border-radius: .35rem; text-decoration: none; }
+.go:hover { background: #4b2c7d; color: #fff; }
+.saved { margin: 0; padding: 0 var(--edge) .75rem; font-weight: 600; }
+.saved:empty { display: none; }
+.hint { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font: 300 clamp(2rem, 5vw, 3rem) "Inria Serif", Georgia, serif; color: var(--violet); pointer-events: none; }
+.hint[hidden] { display: none; }
+.invite { padding: clamp(2rem, 4vw, 3rem) var(--edge); background: var(--mist); text-align: center; }
+.invite p { margin: .75rem 0 1.25rem; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 2.25rem; padding: .25rem var(--edge) 1.25rem; }
 #brushes { display: flex; flex-wrap: wrap; gap: .5rem; }
 .brush { width: 6rem; padding: .4rem .25rem .45rem; background: var(--mist); border: 2px solid transparent; border-radius: .6rem; font-size: 1rem; line-height: 1.2; }
@@ -245,7 +257,17 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
   .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
   #brushes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: .4rem; }
   .brush { width: auto; font-size: .875rem; }
-  #colors { display: grid; grid-template-columns: repeat(5, 2.75rem); justify-content: space-between; width: 100%; }
+  .your-turn { grid-template: "help" auto "tools" auto "canvas" auto "do" auto "saved" auto / minmax(0, 1fr); }
+  .your-turn h1 { font-size: 1.875rem; }
+  .paint-help { padding-bottom: .75rem; }
+  .tools { gap: .6rem; padding-bottom: .75rem; }
+  #colors { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .1rem; width: 100%; }
+  .color { width: 100%; height: auto; aspect-ratio: 1; padding: .2rem; }
+  .size { width: 100%; }
+  .size input { flex: 1; height: 2rem; }
+  .canvas { height: 50vh; height: 50svh; min-height: 18rem; }
+  .paint-undo { padding: 1rem var(--edge); justify-content: space-between; gap: .5rem; }
+  .paint-undo .go { padding: .7rem 1rem; }
   .brush canvas { width: 100%; height: auto; aspect-ratio: 2; }
   #shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
