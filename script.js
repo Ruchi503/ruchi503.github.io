@@ -224,7 +224,7 @@
   const seen = {};
   // The artwork list is always checked for changes, so new pieces show right away.
   let artwork = [];
-  if ($("#grid") || $("[data-room]") || ($("#about-photo") && !me.photo)) {
+  if ($("#grid") || $("#flip") || ($("#about-photo") && !me.photo)) {
     try {
       const reply = await fetch("artwork.json", { cache: "no-cache" });
       if (!reply.ok) throw new Error(reply.status);
@@ -305,29 +305,79 @@
         }
         const mid = [0, 1, 2].map(k => dots.map(p => p[k]).sort((a, b) => a - b)[dots.length >> 1]);
         const near = dots.filter(p => Math.hypot(p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]) < 26).length;
-        done({ color: mid, plain: near / dots.length > 0.8 });
+        done({ color: mid, plain: near / dots.length > 0.7 });
       } catch (e) { done(null); }
     };
     img.onerror = () => done(null);
     img.src = w.small || w.src;
   });
 
-  /* ---------- home: rooms filled with one picture each ---------- */
-  $$("[data-room]").forEach(async n => {
-    const type = n.dataset.room, mine = works.filter(w => w.type === type);
-    const w = ("next" in n.dataset && mine[1]) || mine[0] || { title: TYPES[type], src: SAMPLES[type][0] };
-    const img = picture(w, true);
-    if ("first" in n.dataset) img.fetchPriority = "high"; else img.loading = "lazy";
-    n.append(img);
-    const line = $(".label p", n.parentNode);
-    if (line && w.file) line.textContent = w.title;
-    // Art on a plain background is shown whole, and its color fills the room.
-    const paint = await wall(w);
-    if (paint && paint.plain) {
-      n.classList.add("whole");
-      n.style.backgroundColor = "rgb(" + paint.color + ")";
-    }
-  });
+  // How bright a color looks, from 0 to 1.
+  const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+
+  /* ---------- home: one artwork fills the screen, and the arrows flip through them all ---------- */
+  const flip = $("#flip");
+  if (flip) {
+    // Takes one from each kind in turn, so the pictures stay varied. The first in the gallery comes first.
+    const kinds = {}, list = [];
+    works.forEach(w => (kinds[w.type] = kinds[w.type] || []).push(w));
+    for (let k = 0; list.length < works.length; k++) Object.values(kinds).forEach(some => { if (some[k]) list.push(some[k]); });
+    if (!list.length) list.push({ type: "painting", title: "Sample artwork", src: SAMPLES.painting[0] });
+    const art = $("#flip-art"), piece = $("#flip-piece");
+    let at = 0, turn = 0, paint = null;
+
+    const fit = () => {
+      const w = list[at], shape = (w.width || 1) / (w.height || 1), room = flip.clientWidth / flip.clientHeight;
+      // Art on a plain background, or that would lose too much at the edges, is shown whole on its own color.
+      const whole = !!paint && (paint.plain || Math.min(shape / room, room / shape) < 0.42);
+      art.classList.toggle("whole", whole);
+      art.style.backgroundColor = whole ? "rgb(" + paint.color + ")" : "";
+      document.body.classList.toggle("bright", !!paint && light(paint.color) > (whole ? 0.26 : 0.45));
+      flip.classList.toggle("bare", whole);
+    };
+    const go = async i => {
+      const mine = ++turn, next = ((i % list.length) + list.length) % list.length, w = list[next];
+      const img = picture(w, true);
+      if (next === 0) img.fetchPriority = "high";
+      const color = wall(w);
+      // The picture on screen stays until the next one is ready, so there is no blank flash.
+      if (art.firstChild) { try { await img.decode(); } catch (e) { /* shows its own message */ } }
+      const found = await color;
+      if (mine !== turn) return;
+      at = next; paint = found;
+      art.replaceChildren(img);
+      $("#flip-words").classList.toggle("quiet", at !== 0);
+      piece.replaceChildren(make("span", "", TYPES[w.type]), make("strong", "", w.title));
+      piece.href = "gallery.html#" + w.type;
+      fit();
+      // Gets the pictures on both sides ready.
+      if (list.length > 1) [at + 1, at - 1].forEach(n => {
+        const near = list[(n + list.length) % list.length];
+        new Image().src = near.src;
+        wall(near);
+      });
+    };
+    let aim = 0;
+    const step = n => { aim += n; go(aim); };
+    $("#flip-next").addEventListener("click", () => step(1));
+    $("#flip-back").addEventListener("click", () => step(-1));
+    addEventListener("keydown", e => {
+      if (document.body.classList.contains("menu-open")) return;
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    });
+    // A swipe flips too.
+    let from = null;
+    flip.addEventListener("touchstart", e => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    flip.addEventListener("touchend", e => {
+      if (!from) return;
+      const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1];
+      from = null;
+      if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) step(x < 0 ? 1 : -1);
+    });
+    addEventListener("resize", fit);
+    go(0);
+  }
 
   /* ---------- hearts: a free counter keeps the totals, one for each picture ---------- */
   const COUNTER = "https://abacus.jasoncameron.dev/";
@@ -404,7 +454,6 @@
     let shown = [], at = 0;
 
     // The wall behind the open picture takes its color from the art.
-    const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     const dress = async w => {
       const paint = await wall(w);
       if (!paint || shown[at] !== w) return;
