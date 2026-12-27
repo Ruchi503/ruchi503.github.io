@@ -314,7 +314,7 @@
   // How bright a color looks, from 0 to 1.
   const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 
-  /* ---------- home: one artwork fills the screen, and the arrows flip through them all ---------- */
+  /* ---------- home: one wide artwork, and the arrows flip through them all ---------- */
   const flip = $("#flip");
   if (flip) {
     // Takes one from each kind in turn, so the pictures stay varied. The first in the gallery comes first.
@@ -328,11 +328,9 @@
     const fit = () => {
       const w = list[at], shape = (w.width || 1) / (w.height || 1), room = flip.clientWidth / flip.clientHeight;
       // Art on a plain background, or that would lose too much at the edges, is shown whole on its own color.
-      const whole = !!paint && (paint.plain || Math.min(shape / room, room / shape) < 0.42);
+      const whole = !!paint && (paint.plain || Math.min(shape / room, room / shape) < 0.35);
       art.classList.toggle("whole", whole);
       art.style.backgroundColor = whole ? "rgb(" + paint.color + ")" : "";
-      document.body.classList.toggle("bright", !!paint && light(paint.color) > (whole ? 0.26 : 0.45));
-      flip.classList.toggle("bare", whole);
     };
     const go = async i => {
       const mine = ++turn, next = ((i % list.length) + list.length) % list.length, w = list[next];
@@ -345,7 +343,6 @@
       if (mine !== turn) return;
       at = next; paint = found;
       art.replaceChildren(img);
-      $("#flip-words").classList.toggle("quiet", at !== 0);
       piece.textContent = w.title;
       fit();
       // Gets the pictures on both sides ready.
