@@ -78,14 +78,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bright.home:not(.menu-open) .shop { color: var(--ink); }
 #flip-back { right: auto; left: 0; }
 .flip svg { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-.piece { position: absolute; z-index: 2; left: 0; bottom: 0; max-width: 100%; padding: .7rem 1.4rem .75rem var(--edge); line-height: 1.35; color: #fff; background: var(--ink); text-decoration: none; }
-.piece span { margin-right: .9rem; color: var(--lavender); }
-.piece strong { font-weight: 600; }
-.piece:hover { color: #fff; text-decoration: underline; }
-.hero-words { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: 5rem; color: #fff; }
+.hero-words { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: clamp(1.75rem, 5vh, 3rem); color: #fff; }
 .bright .hero-words { color: var(--ink); }
 .hero h1 { font-size: 1rem; }
-.hero-words p { margin: clamp(1rem, 3vh, 1.75rem) 0 0; font-size: clamp(1.125rem, 2vw, 1.375rem); max-width: 32em; }
 .signature { display: block; width: min(100%, 46rem, 105vh); height: auto; margin-left: -.35rem; overflow: visible; }
 .sig-pen { fill: none; stroke: currentColor; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
 .sig-heart { fill: currentColor; }
@@ -268,7 +263,5 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
   .paint-undo .go { padding: .7rem 1rem; }
   #shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
-  .piece span { display: block; margin: 0; font-size: 1rem; }
-  .hero .hero-words { bottom: 6rem; }
   .flip { width: 2.75rem; height: 3.25rem; padding: .9rem .65rem; }
 }

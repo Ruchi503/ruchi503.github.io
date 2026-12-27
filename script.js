@@ -346,8 +346,7 @@
       at = next; paint = found;
       art.replaceChildren(img);
       $("#flip-words").classList.toggle("quiet", at !== 0);
-      piece.replaceChildren(make("span", "", TYPES[w.type]), make("strong", "", w.title));
-      piece.href = "gallery.html#" + w.type;
+      piece.textContent = w.title;
       fit();
       // Gets the pictures on both sides ready.
       if (list.length > 1) [at + 1, at - 1].forEach(n => {
