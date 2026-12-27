@@ -567,35 +567,147 @@
   if (canvas) {
     const ctx = canvas.getContext("2d");
     const COLORS = ["#c6b2ea", "#b096de", "#e0c0ec", "#a9a0e6"];
-    let W = 0, H = 0, strokes = [], live = null;
+    const PAINTS = { Violet: "#6b3fa0", Lavender: "#b096de", Pink: "#ee7fb8", Red: "#d02a3a", Orange: "#f26b21", Yellow: "#f7c52b",
+      Green: "#3c9a57", Blue: "#2b98cf", Ink: "#2e1a47", White: "#ffffff" };
+    let W = 0, H = 0, strokes = [], live = null, brush = "paint", color = PAINTS.Violet, scale = 1;
 
     // Mixes a paint color with the canvas color, so overlaps stay smooth.
     const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
     const BASE = rgb("#e9e1f8");
     const tint = (c, amount) => "rgb(" + rgb(c).map((v, i) => Math.round(BASE[i] + (v - BASE[i]) * amount)).join(",") + ")";
+    const chance = n => Math.abs(Math.sin(n * 78.233) * 43758.5) % 1;
 
-    // Many fine lines side by side look like the bristles of a brush.
-    const segment = (s, i) => {
-      const a = s.points[i - 1], b = s.points[i];
-      const x1 = a[0] * W, y1 = a[1] * H, x2 = b[0] * W, y2 = b[1] * H;
-      const n = 26, size = s.size * (0.6 + 0.8 * b[2]);
-      ctx.lineCap = "round";
-      for (let k = 0; k < n; k++) {
-        const r = Math.abs(Math.sin((k + 1) * 78.233 + s.seed) * 43758.5) % 1;
-        if (r < 0.12) continue;
-        const off = (k / (n - 1) - 0.5) * size;
-        ctx.strokeStyle = tint(s.color, 0.4 + r * 0.6);
-        ctx.lineWidth = size / n * (0.6 + r * 1.1);
-        ctx.beginPath();
-        ctx.moveTo(x1 + off * 0.35, y1 + off);
-        ctx.lineTo(x2 + off * 0.35, y2 + off);
-        ctx.stroke();
-      }
+    const line = (g, x1, y1, x2, y2, width) => {
+      g.lineWidth = width;
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
     };
+    // Calls back at even steps between two points, so soft brushes have no gaps.
+    const along = (x1, y1, x2, y2, gap, f) => {
+      const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / gap));
+      for (let k = 0; k < n; k++) f(x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n, k);
+    };
+    // Each brush draws one short piece of a stroke. "wide" is its size, "push" the pencil pressure.
+    const BRUSHES = {
+      // Many fine lines side by side look like the bristles of a brush.
+      paint: { name: "Paint", wide: 64, draw(g, s, i, x1, y1, x2, y2, push) {
+        const n = 26, size = s.size * (0.6 + 0.8 * push);
+        for (let k = 0; k < n; k++) {
+          const r = chance(k + 1 + s.seed / 78.233);
+          if (r < 0.12) continue;
+          const off = (k / (n - 1) - 0.5) * size;
+          g.strokeStyle = tint(s.color, 0.4 + r * 0.6);
+          line(g, x1 + off * 0.35, y1 + off, x2 + off * 0.35, y2 + off, size / n * (0.6 + r * 1.1));
+        }
+      } },
+      watercolor: { name: "Watercolor", wide: 62, draw(g, s, i, x1, y1, x2, y2, push) {
+        const c = rgb(s.color);
+        along(x1, y1, x2, y2, 5, (x, y, k) => {
+          const q = chance(i * 7 + k + s.seed), r = s.size * (0.36 + q * 0.2) * (0.7 + push * 0.6);
+          x += (q - 0.5) * s.size * 0.2; y += (chance(i * 3 + k + s.seed + 9) - 0.5) * s.size * 0.2;
+          const wash = g.createRadialGradient(x, y, 0, x, y, r);
+          wash.addColorStop(0, `rgba(${c},.055)`); wash.addColorStop(0.75, `rgba(${c},.075)`); wash.addColorStop(1, `rgba(${c},0)`);
+          g.fillStyle = wash;
+          g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
+        });
+      } },
+      marker: { name: "Marker", wide: 22, draw(g, s, i, x1, y1, x2, y2) {
+        g.strokeStyle = s.color;
+        line(g, x1, y1, x2, y2, s.size);
+      } },
+      crayon: { name: "Crayon", wide: 26, draw(g, s, i, x1, y1, x2, y2, push) {
+        g.fillStyle = s.color;
+        along(x1, y1, x2, y2, 1.6, (x, y, k) => {
+          for (let m = 0; m < 9; m++) {
+            const q = chance(i * 31 + k * 13 + m + s.seed);
+            if (q < 0.42) continue;
+            const a = chance(q * 91 + m) * 6.3, r = Math.sqrt(chance(q * 57 + k)) * s.size * (0.38 + push * 0.24);
+            g.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r, 1.2 + q, 1.2 + q);
+          }
+        });
+      } },
+      pen: { name: "Pen", wide: 5, draw(g, s, i, x1, y1, x2, y2, push) {
+        g.strokeStyle = s.color;
+        line(g, x1, y1, x2, y2, s.size * (0.5 + push));
+      } },
+      spray: { name: "Spray", wide: 70, draw(g, s, i, x1, y1, x2, y2) {
+        g.fillStyle = s.color;
+        along(x1, y1, x2, y2, 4, (x, y, k) => {
+          for (let m = 0; m < 12; m++) {
+            const q = chance(i * 17 + k * 29 + m + s.seed), a = chance(q * 71 + m) * 6.3, r = chance(q * 33 + m * 5) * s.size * 0.5;
+            g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 0.5 + q * 0.9, 0, 6.3); g.fill();
+          }
+        });
+      } },
+      // One line, copied and mirrored all the way around the middle.
+      mandala: { name: "Mandala", wide: 5, draw(g, s, i, x1, y1, x2, y2, push, w, h) {
+        g.strokeStyle = s.color;
+        for (let k = 0; k < 16; k++) {
+          g.save();
+          g.translate(w / 2, h / 2);
+          g.rotate(Math.floor(k / 2) * Math.PI / 4);
+          if (k % 2) g.scale(1, -1);
+          line(g, x1 - w / 2, y1 - h / 2, x2 - w / 2, y2 - h / 2, s.size * (0.5 + push));
+          g.restore();
+        }
+      } },
+      eraser: { name: "Eraser", wide: 40, draw(g, s, i, x1, y1, x2, y2) {
+        g.globalCompositeOperation = "destination-out";
+        g.strokeStyle = "#000";
+        line(g, x1, y1, x2, y2, s.size);
+        g.globalCompositeOperation = "source-over";
+      } }
+    };
+    const segmentOn = (g, w, h, s, i) => {
+      const a = s.points[i - 1], b = s.points[i];
+      g.lineCap = "round";
+      BRUSHES[s.brush || "paint"].draw(g, s, i, a[0] * w, a[1] * h, b[0] * w, b[1] * h, b[2], w, h);
+    };
+    const segment = (s, i) => segmentOn(ctx, W, H, s, i);
     const redraw = () => {
       ctx.clearRect(0, 0, W, H);
       strokes.forEach(s => { for (let i = 1; i < s.points.length; i++) segment(s, i); });
     };
+
+    /* the brushes and colors to pick from */
+    const samples = [];
+    const showSamples = () => samples.forEach(([c, key]) => {
+      const g = c.getContext("2d"), w = 76, h = 38;
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      g.clearRect(0, 0, w, h);
+      const mandala = key === "mandala", eraser = key === "eraser";
+      if (eraser) { g.fillStyle = tint(PAINTS.Lavender, 0.9); g.fillRect(4, 5, w - 8, h - 10); }
+      const size = { paint: 17, watercolor: 24, marker: 9, crayon: 11, pen: 2.6, spray: 26, mandala: 1.6, eraser: 11 }[key];
+      const s = { brush: key, color, size, seed: 4, points: [] };
+      for (let t = 0; t <= 1.001; t += 1 / 24) s.points.push(mandala
+        ? [0.5 + (0.03 + t * 0.19), 0.5 + Math.sin(t * 3.14) * 0.17, 0.5]
+        : [0.16 + t * 0.68, 0.5 + Math.sin(t * 6.28) * 0.17, 0.5]);
+      for (let i = 1; i < s.points.length; i++) segmentOn(g, w, h, s, i);
+    });
+    const choose = (group, b) => $$("button", group).forEach(o => o.setAttribute("aria-pressed", o === b));
+    const brushRow = $("#brushes"), colorRow = $("#colors");
+    Object.keys(BRUSHES).forEach(key => {
+      const b = make("button", "brush"), c = make("canvas");
+      b.type = "button";
+      c.width = 152; c.height = 76;
+      c.setAttribute("aria-hidden", "true");
+      b.append(c, make("span", "", BRUSHES[key].name));
+      b.setAttribute("aria-pressed", key === brush);
+      b.addEventListener("click", () => { brush = key; choose(brushRow, b); });
+      samples.push([c, key]);
+      brushRow.append(b);
+    });
+    Object.keys(PAINTS).forEach(name => {
+      const b = make("button", "color");
+      b.type = "button";
+      b.style.setProperty("--c", PAINTS[name]);
+      b.setAttribute("aria-label", name);
+      b.setAttribute("aria-pressed", PAINTS[name] === color);
+      b.addEventListener("click", () => { color = PAINTS[name]; choose(colorRow, b); showSamples(); });
+      colorRow.append(b);
+    });
+    $("#size").addEventListener("input", e => { scale = +e.target.value; });
+    showSamples();
+
     const curve = (color, size, seed, f) => {
       const points = [];
       for (let t = 0; t <= 1.0001; t += 1 / 60) points.push([...f(t), 0.5]);
@@ -626,9 +738,13 @@
     };
     canvas.addEventListener("pointerdown", e => {
       canvas.setPointerCapture(e.pointerId);
-      live = { color: COLORS[strokes.length % COLORS.length], size: Math.max(34, Math.min(W * 0.06, 64)),
-        seed: strokes.length * 5 + 2, points: [spot(e)] };
+      const wide = BRUSHES[brush].wide * scale, thin = brush === "pen" || brush === "mandala";
+      live = { brush, color, size: thin ? wide : wide * Math.max(0.62, Math.min(1, W / 900)), seed: strokes.length * 5 + 2, points: [spot(e)] };
+      // A single tap leaves a dot.
+      const p = live.points[0];
+      live.points.push([p[0] + 0.6 / W, p[1], p[2]]);
       strokes.push(live);
+      segment(live, 1);
     });
     canvas.addEventListener("pointermove", e => {
       if (!live) return;
@@ -639,6 +755,7 @@
     });
     ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, () => { live = null; }));
     $("#clear").addEventListener("click", () => { strokes = []; redraw(); });
+    $("#undo").addEventListener("click", () => { strokes.pop(); redraw(); });
     new ResizeObserver(fit).observe(canvas);
     fit();
   }

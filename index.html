@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Inria+Serif:wght@300;400&display=swap">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,7 +109,15 @@
           <h2>Now you make something</h2>
           <p>This is a canvas. Paint on it with your finger, pencil or mouse.</p>
         </div>
-        <button class="plain" id="clear" type="button">Clear the canvas</button>
+        <div class="paint-undo">
+          <button class="plain" id="undo" type="button">Undo</button>
+          <button class="plain" id="clear" type="button">Clear the canvas</button>
+        </div>
+      </div>
+      <div class="tools">
+        <div id="brushes" role="group" aria-label="Brushes"></div>
+        <div id="colors" role="group" aria-label="Colors"></div>
+        <label class="size">Size <input id="size" type="range" min="0.4" max="2.2" step="0.1" value="1"></label>
       </div>
       <div class="canvas"><canvas id="paint" aria-hidden="true"></canvas></div>
     </section>
@@ -124,6 +132,6 @@
   </footer>
 
   <script src="my-details.js?v=24"></script>
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=33"></script>
 </body>
 </html>

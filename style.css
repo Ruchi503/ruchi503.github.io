@@ -94,6 +94,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .paint-help { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .25rem 2rem; padding: clamp(2.5rem, 7vh, 4.5rem) var(--edge) 1.25rem; }
 .paint-help h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
 .paint-help p { margin: .5rem 0 0; }
+.paint-undo { display: flex; gap: 1.5rem; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 2.25rem; padding: .25rem var(--edge) 1.25rem; }
+#brushes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.brush { width: 6rem; padding: .4rem .25rem .45rem; background: var(--mist); border: 2px solid transparent; border-radius: .6rem; font-size: 1rem; line-height: 1.2; }
+.brush canvas { display: block; width: 4.75rem; height: 2.375rem; margin: 0 auto .15rem; }
+.brush:hover { border-color: var(--lavender); }
+.brush[aria-pressed=true] { border-color: var(--violet); background: #fff; font-weight: 600; }
+#colors { display: flex; flex-wrap: wrap; gap: .35rem; }
+.color { width: 2.75rem; height: 2.75rem; padding: .3rem; background: none; border: 2px solid transparent; border-radius: 50%; }
+.color::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(46 26 71 / .25); }
+.color[aria-pressed=true] { border-color: var(--violet); }
+.size { display: flex; align-items: center; gap: .75rem; font-weight: 600; }
+.size input { width: 9rem; height: 2.75rem; accent-color: var(--violet); }
 .plain { background: none; border: 0; padding: .6rem 0; color: var(--violet); text-decoration: underline; text-underline-offset: .25em; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -230,6 +243,10 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 @media (max-width: 640px) {
   .about { grid-template-columns: 1fr; }
   .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  #brushes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: .4rem; }
+  .brush { width: auto; font-size: .875rem; }
+  #colors { display: grid; grid-template-columns: repeat(5, 2.75rem); justify-content: space-between; width: 100%; }
+  .brush canvas { width: 100%; height: auto; aspect-ratio: 2; }
   #shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
   .hero::after { background: linear-gradient(rgb(46 26 71 / .55), transparent 20%, transparent 50%, rgb(46 26 71 / .82)); }
