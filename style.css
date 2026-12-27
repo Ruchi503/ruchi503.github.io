@@ -50,11 +50,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The menu button */
 .menu { display: none; order: 2; background: none; border: 0; padding: .6rem 0 .6rem .5rem; width: 2.75rem; height: 2.75rem; }
-.menu span, .menu span::before { display: block; width: 1.9rem; height: 2px; background: currentColor; transition: transform .3s; }
-.menu span::before { content: ""; transform: translateY(.6rem); }
-.menu span { transform: translateY(-.3rem); }
+.menu span, .menu span::before, .menu span::after { display: block; width: 1.9rem; height: 2px; background: currentColor; transition: transform .3s; }
+.menu span { position: relative; }
+.menu span::before, .menu span::after { content: ""; position: absolute; left: 0; top: 0; }
+.menu span::before { transform: translateY(-.55rem); }
+.menu span::after { transform: translateY(.55rem); }
 .menu-open .menu span { transform: rotate(45deg); }
-.menu-open .menu span::before { transform: rotate(-90deg); }
+.menu-open .menu span::before { transform: none; }
+.menu-open .menu span::after { transform: rotate(-90deg); }
 
 /* Home: flip through the art */
 .home .top { position: absolute; inset: 0 0 auto; z-index: 5; }
