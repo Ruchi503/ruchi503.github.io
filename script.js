@@ -660,6 +660,25 @@
       b.addEventListener("click", () => { color = PAINTS[name]; choose(colorRow, b); showSamples(); });
       colorRow.append(b);
     });
+    // The rainbow circle opens the device's own color picker.
+    const any = make("label", "color any"), picker = make("input");
+    picker.type = "color";
+    picker.value = "#3c9a57";
+    picker.setAttribute("aria-label", "Pick any color");
+    any.append(picker);
+    const pick = () => {
+      color = picker.value;
+      any.style.setProperty("--c", color);
+      any.classList.add("picked");
+      choose(colorRow, null);
+      showSamples();
+    };
+    picker.addEventListener("input", pick);
+    picker.addEventListener("change", pick);
+    // Tapping it again goes back to the last color picked there.
+    picker.addEventListener("click", () => { if (any.classList.contains("used")) pick(); any.classList.add("used"); });
+    colorRow.append(any);
+    colorRow.addEventListener("click", e => { if (e.target.closest("button")) any.classList.remove("picked"); });
     showSamples();
 
     const fit = () => {
