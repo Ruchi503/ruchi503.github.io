@@ -13,21 +13,21 @@
   <meta property="og:title" content="ArtSense | Ruchi’s Original Art, Illustrations &amp; Paintings">
   <meta property="og:description" content="Explore Ruchi’s original artwork, abstract paintings, colorful illustrations, digital art, and creative designs at ArtSense.">
   <meta property="og:url" content="https://www.zahvy.com/">
-  <meta property="og:image" content="https://www.zahvy.com/share.jpg">
+  <meta property="og:image" content="https://www.zahvy.com/share.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ruchi. Welcome to ArtSense. Purple and pink brushstrokes on a lavender background.">
+  <meta property="og:image:alt" content="Ruchi’s handwritten signature over her painting of orange flowers. Welcome to ArtSense.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ArtSense | Ruchi’s Original Art, Illustrations &amp; Paintings">
   <meta name="twitter:description" content="Explore Ruchi’s original artwork, abstract paintings, colorful illustrations, digital art, and creative designs at ArtSense.">
-  <meta name="twitter:image" content="https://www.zahvy.com/share.jpg">
+  <meta name="twitter:image" content="https://www.zahvy.com/share.jpg?v=2">
   <meta name="theme-color" content="#f7f4fd">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Inria+Serif:wght@300;400&display=swap">
+  <link rel="stylesheet" href="style.css?v=30">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +69,7 @@
 }
   </script>
 </head>
-<body>
+<body class="home">
   <header class="top">
     <a class="name" href="index.html"><img src="logo.png" alt="" width="192" height="192">ArtSense</a>
     <a class="shop" data-link="shop" href="https://zaveco.printify.me"><svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l1.2 12.5H3.8Z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>Shop</a>
@@ -83,23 +83,35 @@
   </header>
 
   <main>
-    <section class="canvas">
-      <canvas id="paint" aria-hidden="true"></canvas>
-      <div class="canvas-words">
-        <h1>Ruchi</h1>
+    <section class="hero">
+      <div class="room-art" data-room="painting" data-first></div>
+      <div class="hero-words">
+        <h1><span class="quiet">Ruchi</span><svg class="signature" viewBox="14 36 1074 312" aria-hidden="true"><g class="sig-pen"><path pathLength="1" d="M52 117C92 118 128 112 158 92C190 68 232 58 262 82C290 106 284 152 250 176C228 191 204 197 186 192"/><path pathLength="1" d="M188 78C180 122 172 170 146 212C122 246 78 262 36 250"/><path pathLength="1" d="M186 192C184 222 192 250 216 254C252 256 282 206 308 158C298 190 270 232 290 254C320 276 368 214 392 158"/><path pathLength="1" d="M464 134C424 134 392 178 386 214C382 252 424 262 458 250C508 230 566 156 566 108C562 78 538 92 534 134C530 184 528 232 522 280C546 232 594 164 632 166C660 172 622 226 636 262C664 284 726 210 762 138C752 176 722 232 744 262C762 278 790 266 808 254"/><path pathLength="1" d="M771 78L774 82"/></g><path class="sig-heart" d="M944 340C920 280 812 214 808 164C806 120 850 108 886 114C920 120 942 146 948 164C954 122 990 92 1030 96C1072 102 1082 146 1056 186C1022 238 966 280 944 340Z"/></svg></h1>
         <p data-tagline>Welcome to ArtSense. Paintings, digital illustrations and abstract art.</p>
       </div>
     </section>
-    <div class="paint-help">
-      <p>This page is a canvas. Paint on it with your finger, pencil or mouse.</p>
-      <button class="plain" id="clear" type="button">Clear the canvas</button>
-    </div>
 
-    <section class="kinds" aria-label="Artwork">
-      <a href="gallery.html#painting"><div data-cover="painting"></div><h2>Paintings and drawings</h2></a>
-      <a href="gallery.html#digital"><div data-cover="digital"></div><h2>Digital illustrations</h2></a>
-      <a href="gallery.html#indian"><div data-cover="indian"></div><h2>Indian designs</h2></a>
-      <a href="gallery.html#abstract"><div data-cover="abstract"></div><h2>Abstract art</h2></a>
+    <section class="words">
+      <p class="say">Art feels like my love language. I love spreading the joy that surrounds it.</p>
+      <p><a href="about.html">More about me</a></p>
+    </section>
+
+    <section class="rooms" aria-label="Artwork">
+      <a class="room" href="gallery.html#painting"><div class="room-art" data-room="painting" data-next></div><div class="label"><h2>Paintings and drawings</h2><p></p></div></a>
+      <a class="room" href="gallery.html#digital"><div class="room-art" data-room="digital"></div><div class="label"><h2>Digital illustrations</h2><p></p></div></a>
+      <a class="room" href="gallery.html#indian"><div class="room-art" data-room="indian"></div><div class="label"><h2>Indian designs</h2><p></p></div></a>
+      <a class="room" href="gallery.html#abstract"><div class="room-art" data-room="abstract"></div><div class="label"><h2>Abstract art</h2><p></p></div></a>
+    </section>
+
+    <section class="your-turn">
+      <div class="paint-help">
+        <div>
+          <h2>Now you make something</h2>
+          <p>This is a canvas. Paint on it with your finger, pencil or mouse.</p>
+        </div>
+        <button class="plain" id="clear" type="button">Clear the canvas</button>
+      </div>
+      <div class="canvas"><canvas id="paint" aria-hidden="true"></canvas></div>
     </section>
   </main>
 
@@ -112,6 +124,6 @@
   </footer>
 
   <script src="my-details.js?v=24"></script>
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=30"></script>
 </body>
 </html>

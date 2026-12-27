@@ -22,6 +22,27 @@
   const KIND = { painting: "art", digital: "digital illustration", indian: "Indian design", abstract: "abstract art" };
   const clean = v => String(v || "").trim().replace(/^@/, "");
 
+  /* ---------- the menu button ---------- */
+  const top = $(".top"), nav = top && $("nav", top);
+  if (nav && $("a[href='contact.html']", nav)) {
+    const root = document.body, b = make("button", "menu");
+    b.type = "button";
+    b.append(make("span"));
+    const set = open => {
+      root.classList.toggle("menu-open", open);
+      b.setAttribute("aria-expanded", open);
+      b.setAttribute("aria-label", open ? "Close the menu" : "Open the menu");
+      $$("main, .bottom").forEach(n => { n.inert = open; });
+    };
+    top.insertBefore(b, nav);
+    root.classList.add("has-menu");
+    set(false);
+    b.addEventListener("click", () => set(!root.classList.contains("menu-open")));
+    nav.addEventListener("click", () => set(false));
+    addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); b.focus(); } });
+    matchMedia("(min-width: 821px)").addEventListener("change", () => set(false));
+  }
+
   /* ---------- snow, behind everything ---------- */
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   if (me.snow && !calm.matches) {
@@ -203,7 +224,7 @@
   const seen = {};
   // The artwork list is always checked for changes, so new pieces show right away.
   let artwork = [];
-  if ($("#grid") || $("[data-cover]") || ($("#about-photo") && !me.photo)) {
+  if ($("#grid") || $("[data-room]") || ($("#about-photo") && !me.photo)) {
     try {
       const reply = await fetch("artwork.json", { cache: "no-cache" });
       if (!reply.ok) throw new Error(reply.status);
@@ -266,10 +287,46 @@
       : works[0] || { title: "Sample artwork", src: SAMPLES.painting[0] }));
   }
 
-  /* ---------- home: one picture for each kind of art ---------- */
-  $$("[data-cover]").forEach(n => {
-    const type = n.dataset.cover;
-    n.append(picture(works.find(w => w.type === type) || { title: TYPES[type], src: SAMPLES[type][0] }));
+  /* ---------- the wall color for a picture, taken from its own edges ---------- */
+  const walls = {};
+  const wall = w => walls[w.src] = walls[w.src] || new Promise(done => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const N = 32, c = make("canvas"), dots = [];
+        c.width = c.height = N;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0, N, N);
+        const d = g.getImageData(0, 0, N, N).data;
+        for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+          if (x > 1 && y > 1 && x < N - 2 && y < N - 2) continue;
+          const p = (y * N + x) * 4;
+          dots.push([d[p], d[p + 1], d[p + 2]]);
+        }
+        const mid = [0, 1, 2].map(k => dots.map(p => p[k]).sort((a, b) => a - b)[dots.length >> 1]);
+        const near = dots.filter(p => Math.hypot(p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]) < 26).length;
+        done({ color: mid, plain: near / dots.length > 0.8 });
+      } catch (e) { done(null); }
+    };
+    img.onerror = () => done(null);
+    img.src = w.small || w.src;
+  });
+
+  /* ---------- home: rooms filled with one picture each ---------- */
+  $$("[data-room]").forEach(async n => {
+    const type = n.dataset.room, mine = works.filter(w => w.type === type);
+    const w = ("next" in n.dataset && mine[1]) || mine[0] || { title: TYPES[type], src: SAMPLES[type][0] };
+    const img = picture(w, true);
+    if ("first" in n.dataset) img.fetchPriority = "high"; else img.loading = "lazy";
+    n.append(img);
+    const line = $(".label p", n.parentNode);
+    if (line && w.file) line.textContent = w.title;
+    // Art on a plain background is shown whole, and its color fills the room.
+    const paint = await wall(w);
+    if (paint && paint.plain) {
+      n.classList.add("whole");
+      n.style.backgroundColor = "rgb(" + paint.color + ")";
+    }
   });
 
   /* ---------- hearts: a free counter keeps the totals, one for each picture ---------- */
@@ -346,6 +403,20 @@
     const box = $("#viewer");
     let shown = [], at = 0;
 
+    // The wall behind the open picture takes its color from the art.
+    const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const dress = async w => {
+      const paint = await wall(w);
+      if (!paint || shown[at] !== w) return;
+      let c = paint.color;
+      const dark = light(c) > 0.26;                      // dark words on a light wall
+      for (let k = 0; k < 30 && (dark ? (light(c) + 0.05) / 0.066 : 1.05 / (light(c) + 0.05)) < 5; k++) {
+        c = c.map(v => dark ? v + (255 - v) * 0.06 : v * 0.94);
+      }
+      box.style.backgroundColor = "rgb(" + c.map(Math.round) + ")";
+      box.style.color = dark ? "#2e1a47" : "#fff";
+    };
+
     const open = i => {
       at = (i + shown.length) % shown.length;
       const w = shown[at];
@@ -354,6 +425,7 @@
       $("#viewer-details").textContent = w.details;
       $("#viewer-heart").replaceChildren(...(me.hearts && w.file ? [heart(w)] : []));
       if (!box.open) box.showModal();
+      dress(w);
     };
     const show = type => {
       if (!TYPES[type]) type = "all";
