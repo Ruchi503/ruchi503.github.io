@@ -61,8 +61,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .home:not(.menu-open) .top, .home:not(.menu-open) .top a { color: #fff; }
 .home:not(.menu-open) .bag { fill: rgb(255 255 255 / .25); stroke: #fff; }
 .home:not(.menu-open) .top nav a[aria-current] { border-color: #fff; }
-.hero, .room { display: block; height: 100vh; height: 100svh; min-height: 26rem; overflow: hidden; background: var(--ink); }
-.hero { position: relative; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 26rem; overflow: hidden; background: var(--ink); }
 .room-art { position: absolute; inset: 0; }
 .room-art img { width: 100%; height: 100%; object-fit: cover; }
 .room-art.whole img { object-fit: contain; }
@@ -75,16 +74,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sig-heart { fill: currentColor; }
 .about .signed { width: 11rem; margin: 0 0 1.75rem; }
 
-.words { padding: clamp(5rem, 17vh, 10rem) var(--edge); text-align: center; }
+.words { padding: clamp(3rem, 9vh, 5.5rem) var(--edge); text-align: center; }
 .words p { margin: 1.75rem 0 0; }
 .words .say { margin: 0 auto; max-width: 17em; font: 300 clamp(2rem, 5vw, 3.75rem)/1.25 "Inria Serif", "Iowan Old Style", Georgia, serif; text-wrap: balance; }
 
-.room { position: sticky; top: 0; color: var(--ink); text-decoration: none; }
-.label { position: absolute; left: var(--edge); bottom: clamp(1.5rem, 5vh, 3rem); max-width: calc(100% - 2 * var(--edge)); padding: .95rem 1.4rem 1.05rem; background: var(--page); }
-.label h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); }
-.label p { margin: .3rem 0 0; line-height: 1.4; color: var(--plum); }
+/* Four still pictures, like prints on a wall */
+.rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2.25rem); padding: 0 var(--edge) clamp(2.5rem, 6vw, 4rem); }
+.room { color: var(--ink); text-decoration: none; }
+.room .room-art { position: relative; inset: auto; aspect-ratio: 1; overflow: hidden; background: var(--mist); box-shadow: 0 1px 3px rgb(46 26 71 / .25), 0 1rem 1.75rem -.6rem rgb(46 26 71 / .35); }
+.room .room-art img { position: absolute; inset: 0; }
+.label { margin-top: 1.1rem; }
+.label h2 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); line-height: 1.2; }
+.label p { margin: .25rem 0 0; line-height: 1.4; color: var(--plum); }
 .room:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
-.room:focus-visible { outline-offset: -6px; }
 
 .your-turn { position: relative; background: var(--page); }
 .canvas { position: relative; height: 62vh; height: 62svh; min-height: 20rem; background: var(--mist); overflow: hidden; }
@@ -229,7 +231,7 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 }
 @media (max-width: 640px) {
   .about { grid-template-columns: 1fr; }
-  .label { padding: .8rem 1.1rem .9rem; }
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
   #shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #videos, #videos.pairs, #more-videos { grid-template-columns: minmax(0, 1fr); }
   .hero::after { background: linear-gradient(rgb(46 26 71 / .55), transparent 20%, transparent 50%, rgb(46 26 71 / .82)); }
