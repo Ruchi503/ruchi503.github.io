@@ -374,6 +374,22 @@
     go(0);
   }
 
+  /* ---------- home: rooms filled with one picture each ---------- */
+  $$("[data-room]").forEach(async n => {
+    const type = n.dataset.room, mine = works.filter(w => w.type === type);
+    const w = ("next" in n.dataset && mine[1]) || mine[0] || { title: TYPES[type], src: SAMPLES[type][0] };
+    const img = picture(w);
+    n.append(img);
+    const line = $(".label p", n.parentNode);
+    if (line && w.file) line.textContent = w.title;
+    // Art on a plain background is shown whole, and its color fills the room.
+    const paint = await wall(w);
+    if (paint && paint.plain) {
+      n.classList.add("whole");
+      n.style.backgroundColor = "rgb(" + paint.color + ")";
+    }
+  });
+
   /* ---------- hearts: a free counter keeps the totals, one for each picture ---------- */
   const COUNTER = "https://abacus.jasoncameron.dev/";
   const totals = {}, hearts = {}, asked = {}, sending = {};
