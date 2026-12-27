@@ -40,7 +40,6 @@
     b.addEventListener("click", () => set(!root.classList.contains("menu-open")));
     nav.addEventListener("click", () => set(false));
     addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); b.focus(); } });
-    matchMedia("(min-width: 821px)").addEventListener("change", () => set(false));
   }
 
   /* ---------- snow, behind everything ---------- */

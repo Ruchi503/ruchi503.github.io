@@ -48,7 +48,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bag path:last-child { fill: none; }
 .top nav { margin-left: auto; }
 
-/* The menu button, on phones and upright tablets */
+/* The menu button */
 .menu { display: none; order: 2; background: none; border: 0; padding: .6rem 0 .6rem .5rem; width: 2.75rem; height: 2.75rem; }
 .menu span, .menu span::before { display: block; width: 1.9rem; height: 2px; background: currentColor; transition: transform .3s; }
 .menu span::before { content: ""; transform: translateY(.6rem); }
@@ -239,20 +239,19 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 .bottom :focus-visible { outline-color: var(--lavender); }
 .notice { margin: 0; padding: 1rem var(--edge); background: var(--plum); color: #fff; }
 
-@media (max-width: 820px) {
-  .has-menu .menu { display: block; }
-  .top { align-items: center; }
-  .top .shop { margin-left: auto; }
-  .has-menu .top { flex-wrap: nowrap; gap: .5rem; }
-  .has-menu .top nav { display: none; }
-  .menu-open { overflow: hidden; }
-  .menu-open .top { position: fixed; inset: 0 0 auto; z-index: 20; }
-  .menu-open .top nav {
-    position: fixed; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .25rem;
-    margin: 0; padding: 5rem var(--edge) 2rem; background: var(--mist); overflow: auto;
-  }
-  .menu-open .top nav a { padding: .35rem 0; font: 300 clamp(2.5rem, 12vw, 4rem)/1.15 "Inria Serif", "Iowan Old Style", Georgia, serif; }
+/* The tabs live behind the menu button on every screen */
+.has-menu .menu { display: block; }
+.has-menu .top { align-items: center; }
+.has-menu .top .shop { margin-left: auto; }
+.has-menu .top { flex-wrap: nowrap; gap: clamp(.5rem, 2vw, 1.25rem); }
+.has-menu .top nav { display: none; }
+.menu-open { overflow: hidden; }
+.menu-open .top { position: fixed; inset: 0 0 auto; z-index: 20; }
+.menu-open .top nav {
+  position: fixed; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .25rem;
+  margin: 0; padding: 5rem var(--edge) 2rem; background: var(--mist); overflow: auto;
 }
+.menu-open .top nav a { padding: .35rem 0; font: 300 clamp(2.5rem, 12vw, 4rem)/1.15 "Inria Serif", "Iowan Old Style", Georgia, serif; }
 @media (max-width: 640px) {
   .about { grid-template-columns: 1fr; }
   #brushes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: .4rem; }
