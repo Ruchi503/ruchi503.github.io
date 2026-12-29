@@ -435,6 +435,61 @@
     return (await reply.json()).value;
   };
 
+  /* ---------- Google Analytics: starts only after a visitor says yes. It never runs on the
+     contact page, so nothing typed there reaches Google, and Ruchi's own devices are left out. ---------- */
+  const MEASURE = "G-GLRDGG91HH";
+  const memory = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* asks again next time */ } }
+  };
+  const measure = () => {
+    if (window.gtag || /\/contact(\.html)?$/.test(location.pathname)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    window.gtag("js", new Date());
+    window.gtag("config", MEASURE, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = make("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASURE;
+    document.head.append(s);
+  };
+  const answer = yes => {
+    memory.set("ruchi-cookies", yes ? "yes" : "no");
+    window["ga-disable-" + MEASURE] = !yes;
+    if (yes) { measure(); return; }
+    document.cookie.split("; ").map(c => c.split("=")[0]).filter(n => /^_ga/.test(n)).forEach(n => {
+      ["", "; domain=.zahvy.com", "; domain=www.zahvy.com"].forEach(d => { document.cookie = n + "=; max-age=0; path=/" + d; });
+    });
+  };
+  if (location.hostname === "www.zahvy.com") {
+    const mine = memory.get("ruchi-mine") || memory.get("ruchi-studio-key"), said = memory.get("ruchi-cookies");
+    if (!mine && said === "yes") measure();
+    if (!mine && !said && !$("#cookie-choice")) {
+      const box = make("section", "asking"), text = make("p", "", "Can I use Google Analytics to see how many people visit and which art they like? It uses cookies. ");
+      const more = make("a", "", "Privacy"), yes = make("button", "", "Yes, that’s okay"), no = make("button", "", "No, thanks");
+      box.setAttribute("aria-label", "Cookies");
+      more.href = "privacy.html";
+      yes.type = no.type = "button";
+      yes.addEventListener("click", () => { answer(true); box.remove(); });
+      no.addEventListener("click", () => { answer(false); box.remove(); });
+      const row = make("div");
+      row.append(yes, no);
+      text.append(more);
+      box.append(text, row);
+      document.body.append(box);
+    }
+  }
+  if ($("#cookie-choice")) {
+    const show = () => {
+      const said = memory.get("ruchi-cookies");
+      $("#cookie-now").textContent = said === "yes" ? "Right now you’ve said yes." : said === "no" ? "Right now you’ve said no." : "You haven’t chosen yet, so Google Analytics is off.";
+    };
+    $("#cookie-yes").addEventListener("click", () => { answer(true); show(); });
+    $("#cookie-no").addEventListener("click", () => { answer(false); show(); });
+    show();
+  }
+
   /* ---------- counting visitors: each browser counts once a day, and only the number is kept.
      The studio page shows the totals. Ruchi's own devices are left out. ---------- */
   try {
