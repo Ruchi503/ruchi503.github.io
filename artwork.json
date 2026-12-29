@@ -125,6 +125,31 @@
     }
   },
   {
+    "file": "garden-window-mandala.jpg",
+    "title": "Garden window mandala",
+    "type": "indian",
+    "details": "",
+    "year": "",
+    "alt": "Square mandala like a fancy frame, with a blue-petaled flower in the center, pink curved edges and a purple, green and orange border on a pale green background",
+    "small": "small/garden-window-mandala.webp",
+    "width": 1349,
+    "height": 1800,
+    "wall": {
+      "color": [
+        245,
+        255,
+        238
+      ],
+      "plain": true,
+      "box": [
+        0.026,
+        0.145,
+        0.974,
+        0.888
+      ]
+    }
+  },
+  {
     "file": "green-design-my0evr3cedq.jpg",
     "title": "Green design",
     "type": "indian",
