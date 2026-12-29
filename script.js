@@ -554,7 +554,9 @@
           item: {
             "@type": "VisualArtwork", name: w.title, description: w.alt, image: site + w.src, artform: TYPES[w.type],
             artMedium: w.made || undefined, dateCreated: w.year || undefined,
-            creator: { "@id": site + "#ruchi", "@type": "Person", name: "Ruchi" }
+            creator: { "@id": site + "#ruchi", "@type": "Person", name: "Ruchi" },
+            copyrightHolder: { "@id": site + "#ruchi" }, copyrightNotice: "© Ruchi 2026/ArtSense studios. All rights reserved.",
+            acquireLicensePage: site + "contact.html"
           }
         }))
       }
