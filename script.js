@@ -256,6 +256,8 @@
     });
     if (w.small && !full) img.dataset.small = "yes";
     img.src = w.small && !full ? w.small : w.src;
+    img.classList.add("kept");
+    img.draggable = false;
     return img;
   };
 
@@ -421,6 +423,12 @@
       n.style.backgroundColor = "rgb(" + paint.color + ")";
     }
   });
+
+  /* ---------- no "Save image" menu on the artwork (a right click, or press and hold) ---------- */
+  const ART = ".work button:not(.heart), #viewer-picture, .room-art, .room";
+  ["contextmenu", "dragstart"].forEach(kind => document.addEventListener(kind, e => {
+    if (e.target.closest && e.target.closest(ART)) e.preventDefault();
+  }));
 
   /* ---------- hearts: a free counter keeps the totals, one for each picture ---------- */
   const COUNTER = "https://abacus.jasoncameron.dev/";
