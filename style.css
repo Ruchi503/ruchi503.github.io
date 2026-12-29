@@ -262,6 +262,15 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 .kept { pointer-events: none; }
 .work, .work button, #viewer-picture, .room, .room-art, .kept { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
+/* The garden */
+.has-garden { position: relative; }
+.garden-bed { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; overflow: hidden; pointer-events: none; }
+.garden-bed[hidden] { display: none; }
+.bloom { position: absolute; display: block; opacity: .62; }
+.bloom.soft { opacity: .24; }
+.has-garden .invite { background: rgb(233 225 248 / .55); }
+.hello .garden-hint { margin-top: .6rem; font-size: 1.0625rem; color: var(--violet); }
+
 /* The cookie question */
 .asking { position: fixed; z-index: 30; left: 1rem; right: 1rem; bottom: 1rem; max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; color: var(--ink); background: #fff; border: 2px solid var(--violet); border-radius: .6rem; box-shadow: 0 .5rem 1.5rem rgb(46 26 71 / .3); }
 .asking p { flex: 1 1 18rem; margin: 0; font-size: 1.0625rem; line-height: 1.45; }

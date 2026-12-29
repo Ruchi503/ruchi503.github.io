@@ -44,7 +44,19 @@
 
   /* ---------- snow, behind everything ---------- */
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  if (me.snow && !calm.matches) {
+  // The garden is being tried out: it shows only after opening the website with ?garden=1 at the end.
+  let garden = false;
+  try {
+    const asked = new URLSearchParams(location.search).get("garden");
+    if (asked) sessionStorage.setItem("ruchi-try-garden", asked === "0" ? "" : "1");
+    garden = !!sessionStorage.getItem("ruchi-try-garden");
+  } catch (e) { /* no garden */ }
+  if (garden) {
+    const s = make("script");
+    s.src = "garden.js?v=2";
+    document.body.append(s);
+  }
+  if (me.snow && !garden && !calm.matches) {
     const sky = make("canvas", "snow");
     sky.setAttribute("aria-hidden", "true");
     const pen = sky.getContext("2d");
