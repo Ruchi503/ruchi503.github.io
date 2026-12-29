@@ -509,6 +509,19 @@
       count("hit", "visits-" + today).catch(() => {});
     }
   } catch (e) { /* private browsing: not counted */ }
+  // How many people open the shop: also once a day for each browser.
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href*="zaveco.printify.me"]');
+    if (!a) return;
+    try {
+      const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+      if (location.hostname !== "www.zahvy.com" || localStorage.getItem("ruchi-mine")
+          || localStorage.getItem("ruchi-studio-key") || localStorage.getItem("ruchi-shop") === today) return;
+      localStorage.setItem("ruchi-shop", today);
+      count("hit", "shop-total").catch(() => {});
+      count("hit", "shop-" + today).catch(() => {});
+    } catch (e2) { /* not counted */ }
+  });
   const paintHearts = key => (hearts[key] || []).forEach(h => {
     const mine = loved.includes(key);
     h.classList.toggle("loved", mine);

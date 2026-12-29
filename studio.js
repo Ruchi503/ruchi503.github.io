@@ -35,16 +35,19 @@
     };
     const day = back => new Date(Date.now() - back * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
     for (let i = 0; i < 7; i++) if (day(i) >= START) days.push(day(i));
-    try {
-      const [all, ...each] = await Promise.all(["visits"].concat(days.map(d => "visits-" + d)).map(get));
+    // The total is counted separately and can miss one, so it never shows less than the week.
+    const show = async (list, total, daily) => {
+      const [all, ...each] = await Promise.all([total].concat(days.map(d => daily + d)).map(get));
       const week = each.reduce((a, b) => a + b, 0);
-      // The total is counted separately and can miss one, so it never shows less than the week.
-      const rows = [["Today", each[0] || 0], ["Last 7 days", week], ["Since December 29, 2026", Math.max(all, week)]];
-      rows.forEach(([name, n]) => {
+      [["Today", each[0] || 0], ["Last 7 days", week], ["Since December 29, 2026", Math.max(all, week)]].forEach(([name, n]) => {
         const box = make("div");
         box.append(make("dt", "", name), make("dd", "", n.toLocaleString("en-US")));
-        $("visits").append(box);
+        $(list).append(box);
       });
+    };
+    try {
+      await show("visits", "visits", "visits-");
+      await show("shop", "shop-total", "shop-");
       $("visits-note").textContent = "Each person counts once a day. Your own visits on this device aren't counted.";
     } catch (e) {
       $("visits-note").textContent = "The counter isn't answering right now. Try again in a few minutes.";
