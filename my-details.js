@@ -19,7 +19,7 @@ const MY_DETAILS = {
   instagram: "artsensegirl",
   youtube: "artsensegirl",
   // Your Pinterest name. Leave it empty to hide the Pinterest icon.
-  pinterest: "",
+  pinterest: "artsensegirl",
 
   // The access key for your message form, from web3forms.com.
   // This one is safe to be public. Leave it as "" to hide the form.
