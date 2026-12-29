@@ -8,7 +8,21 @@
     "alt": "A blue sky with red flowers that represent hope.",
     "small": "small/the-christmas-flower-my35269hcr1.jpg",
     "width": 1739,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        127,
+        136,
+        103
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "blue-purple-marble-my0fc9djsve.jpg",
@@ -19,7 +33,21 @@
     "alt": "Abstract digital art of flowing marble swirls in lavender, violet and bright blue",
     "small": "small/blue-purple-marble-my0fc9djsve.webp",
     "width": 1800,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        169,
+        183,
+        239
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "the-flower-garden-my0evr3cq60.jpg",
@@ -30,7 +58,21 @@
     "alt": "Round mandala with a ring of pink flowers in the center, surrounded by orange, purple and green shapes on a cream background",
     "small": "small/the-flower-garden-my0evr3cq60.webp",
     "width": 1349,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        255,
+        242,
+        201
+      ],
+      "plain": true,
+      "box": [
+        0.1437,
+        0.2313,
+        0.9688,
+        0.975
+      ]
+    }
   },
   {
     "file": "blossom-mandala.jpg",
@@ -41,7 +83,21 @@
     "alt": "Mandala with four golden leaves, pink flowers in the corners and curling blue and purple shapes on a pale lavender background",
     "small": "small/blossom-mandala.webp",
     "width": 1349,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        243,
+        218,
+        244
+      ],
+      "plain": true,
+      "box": [
+        0.2313,
+        0.3,
+        0.7688,
+        0.7
+      ]
+    }
   },
   {
     "file": "green-design-my0evr3cedq.jpg",
@@ -51,7 +107,21 @@
     "alt": "Mandala with an orange flower and pink curls in the center of a pale green shape covered in black swirls, on a bright green background",
     "small": "small/green-design-my0evr3cedq.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        143,
+        207,
+        104
+      ],
+      "plain": false,
+      "box": [
+        0.0375,
+        0,
+        0.9875,
+        1
+      ]
+    }
   },
   {
     "file": "the-more-you-know-my0evr3cxxu.jpg",
@@ -61,7 +131,21 @@
     "alt": "Symmetrical plum and mauve brushstroke pattern around a small white center, on a light blue background",
     "small": "small/the-more-you-know-my0evr3cxxu.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        159,
+        166,
+        189
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "pomegranate-my0evr3c894.jpg",
@@ -72,7 +156,21 @@
     "small": "small/pomegranate-my0evr3c894.webp",
     "width": 1349,
     "height": 1800,
-    "year": ""
+    "year": "",
+    "wall": {
+      "color": [
+        212,
+        248,
+        252
+      ],
+      "plain": true,
+      "box": [
+        0.2562,
+        0.3125,
+        0.75,
+        0.6875
+      ]
+    }
   },
   {
     "file": "brother-design-my0evr3c7rg.jpg",
@@ -82,7 +180,21 @@
     "alt": "Square blue mandala with curling light blue shapes and a detailed gray and blue center, on a pale blue background",
     "small": "small/brother-design-my0evr3c7rg.webp",
     "width": 1349,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        222,
+        254,
+        255
+      ],
+      "plain": true,
+      "box": [
+        0.25,
+        0.3125,
+        0.75,
+        0.7937
+      ]
+    }
   },
   {
     "file": "flower-patterns-design-my0eli8tj45.jpg",
@@ -93,7 +205,21 @@
     "alt": "Repeating pattern of pink flowers arranged in circles, with green, orange and blue lace-like details",
     "small": "small/flower-patterns-design-my0eli8tj45.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        222,
+        218,
+        202
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "the-many-colors-my0eh3dwiwl.jpg",
@@ -103,7 +229,21 @@
     "alt": "Large layered mandala in pink, light blue, purple, orange and teal on a yellow background",
     "small": "small/the-many-colors-my0eh3dwiwl.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        254,
+        226,
+        122
+      ],
+      "plain": true,
+      "box": [
+        0.1688,
+        0.0563,
+        0.8812,
+        0.9437
+      ]
+    }
   },
   {
     "file": "christmas-tree.jpg",
@@ -113,7 +253,21 @@
     "alt": "Painting of a decorated Christmas tree topped with a dark red bow, beside a small house in the snow, under a swirling purple, red and yellow sky",
     "small": "small/christmas-tree.webp",
     "width": 1246,
-    "height": 1512
+    "height": 1512,
+    "wall": {
+      "color": [
+        171,
+        123,
+        110
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "petal-mandala.jpg",
@@ -123,7 +277,21 @@
     "alt": "Mandala with purple, pink and blue petals outlined in black on a light green background",
     "small": "small/petal-mandala.webp",
     "width": 1349,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        199,
+        255,
+        154
+      ],
+      "plain": true,
+      "box": [
+        0.15,
+        0.2375,
+        0.85,
+        0.7625
+      ]
+    }
   },
   {
     "file": "ice-skating.jpg",
@@ -133,7 +301,21 @@
     "alt": "Digital illustration of a boy and a girl ice skating in front of a tall Christmas tree and a brick building on a starry evening",
     "small": "small/ice-skating.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        182,
+        168,
+        212
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "swirls.jpg",
@@ -144,7 +326,21 @@
     "alt": "ArtSense logo: two curling lavender shapes outlined in black on a pink background, with thin black letters between them",
     "small": "small/swirls.webp",
     "width": 1800,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        254,
+        194,
+        228
+      ],
+      "plain": true,
+      "box": [
+        0.2062,
+        0.1812,
+        0.825,
+        0.8812
+      ]
+    }
   },
   {
     "file": "snowy-castle.jpg",
@@ -154,7 +350,21 @@
     "alt": "Digital illustration of a decorated Christmas tree with a yellow star beside a brown castle in the snow, under a purple sky",
     "small": "small/snowy-castle.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        187,
+        215,
+        238
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0.0187,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "building.jpg",
@@ -164,7 +374,21 @@
     "alt": "Marker drawing of a grand building with tall arched windows and a small dome, against an orange, yellow and blue sky",
     "small": "small/building.webp",
     "width": 1624,
-    "height": 1147
+    "height": 1147,
+    "wall": {
+      "color": [
+        158,
+        126,
+        72
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "striped-flower.jpg",
@@ -174,7 +398,21 @@
     "alt": "Marker drawing of a flower with a yellow and black dotted center and wavy striped petals in pink, purple, orange and green",
     "small": "small/striped-flower.webp",
     "width": 1038,
-    "height": 1573
+    "height": 1573,
+    "wall": {
+      "color": [
+        175,
+        86,
+        70
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "birthday-mandala.jpg",
@@ -184,7 +422,21 @@
     "alt": "Colorful birthday mandala in pink, orange, turquoise and purple, with mirrored white handwriting around it on a blue background",
     "small": "small/birthday-mandala.webp",
     "width": 1349,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        102,
+        194,
+        250
+      ],
+      "plain": true,
+      "box": [
+        0,
+        0.0875,
+        1,
+        0.9125
+      ]
+    }
   },
   {
     "file": "forest.jpg",
@@ -194,7 +446,21 @@
     "alt": "Marker drawing of green pine trees between winding purple branches on a blue and teal background",
     "small": "small/forest.webp",
     "width": 1182,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        66,
+        94,
+        118
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "cafe.jpg",
@@ -204,7 +470,21 @@
     "alt": "Marker drawing of a Starbucks counter during the holidays, with a pastry case, red displays and a snowman sign",
     "small": "small/cafe.webp",
     "width": 1800,
-    "height": 1231
+    "height": 1231,
+    "wall": {
+      "color": [
+        196,
+        153,
+        112
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "pinwheel-mandala.jpg",
@@ -214,7 +494,21 @@
     "alt": "Pinwheel-shaped mandala with spinning purple, blue, green and orange points on a pink background",
     "small": "small/pinwheel-mandala.webp",
     "width": 1800,
-    "height": 1349
+    "height": 1349,
+    "wall": {
+      "color": [
+        255,
+        171,
+        224
+      ],
+      "plain": true,
+      "box": [
+        0.2062,
+        0.1125,
+        0.825,
+        0.8875
+      ]
+    }
   },
   {
     "file": "circles.jpg",
@@ -224,7 +518,21 @@
     "alt": "Sketchbook pages filled with colorful patterned circles, flowers and a red leaf, with markers lying along the top",
     "small": "small/circles.webp",
     "width": 1800,
-    "height": 1350
+    "height": 1350,
+    "wall": {
+      "color": [
+        235,
+        186,
+        161
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "citrus-mandala.jpg",
@@ -234,7 +542,21 @@
     "alt": "Square mandala frame decorated with orange slices, green curls and pink hearts around a blue and purple four-pointed flower",
     "small": "small/citrus-mandala.webp",
     "width": 1349,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "plain": true,
+      "box": [
+        0.0187,
+        0.1375,
+        0.9812,
+        0.8625
+      ]
+    }
   },
   {
     "file": "sketchbook-tree.jpg",
@@ -244,7 +566,21 @@
     "alt": "Open sketchbook with marker drawings of pine trees, one in a green field and one surrounded by pink and blue swirls",
     "small": "small/sketchbook-tree.webp",
     "width": 1330,
-    "height": 1440
+    "height": 1440,
+    "wall": {
+      "color": [
+        109,
+        104,
+        93
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
   },
   {
     "file": "tree-with-lights.jpg",
@@ -254,6 +590,20 @@
     "alt": "Digital illustration of a green Christmas tree with strings of red and yellow lights and a glowing yellow star",
     "small": "small/tree-with-lights.webp",
     "width": 832,
-    "height": 1800
+    "height": 1800,
+    "wall": {
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "plain": true,
+      "box": [
+        0.0375,
+        0.0938,
+        0.85,
+        1
+      ]
+    }
   }
 ]

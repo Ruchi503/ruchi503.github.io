@@ -238,7 +238,7 @@
     return {
       type, title: w.title || "Untitled", made: w.details || "", year: w.year || "", width: w.width, height: w.height,
       alt: w.alt || (w.title || "Untitled") + ", " + KIND[type] + " by Ruchi", small: w.small ? encodeURI(w.small) : "",
-      details: [w.details, w.year].filter(Boolean).join(", "), file: w.file || "",
+      details: [w.details, w.year].filter(Boolean).join(", "), file: w.file || "", wall: w.wall,
       src: w.file ? encodeURI(w.file) : SAMPLES[type][(n - 1) % 2]
     };
   });
@@ -289,14 +289,22 @@
   /* ---------- the wall color for a picture, taken from its own edges ---------- */
   const walls = {};
   const wall = w => walls[w.src] = walls[w.src] || new Promise(done => {
+    // artwork.json already holds the answer for most pieces. New ones are read here.
+    if (w.wall) { done(w.wall); return; }
     const img = new Image();
-    img.onload = () => {
+    let tries = 0;
+    const read = () => {
       try {
         const N = 32, c = make("canvas"), dots = [];
         c.width = c.height = N;
         const g = c.getContext("2d");
         g.drawImage(img, 0, 0, N, N);
         const d = g.getImageData(0, 0, N, N).data;
+        // iPads can hand back an empty picture (which looks black) before it is ready: wait and read again.
+        if (d[3] < 255 || d[d.length - 1] < 255) {
+          if (++tries < 12) setTimeout(read, 200); else done(null);
+          return;
+        }
         for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
           if (x > 1 && y > 1 && x < N - 2 && y < N - 2) continue;
           const p = (y * N + x) * 4;
@@ -318,6 +326,7 @@
         done({ color: mid, plain: near / dots.length > 0.7, box });
       } catch (e) { done(null); }
     };
+    img.onload = () => (img.decode ? img.decode() : Promise.resolve()).then(read, read);
     img.onerror = () => done(null);
     img.src = w.small || w.src;
   });
