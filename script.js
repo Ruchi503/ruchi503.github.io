@@ -437,7 +437,7 @@
   try { loved = JSON.parse(localStorage.getItem("ruchi-hearts")) || []; } catch (e) { /* none yet */ }
   const heartKey = w => w.file.replace(/\.\w+$/, "").replace(/[^\w.-]/g, "-").slice(0, 60);
   const count = async (what, key) => {
-    const reply = await fetch(COUNTER + what + "/ruchi503.github.io/" + key, { cache: "no-store", referrerPolicy: "no-referrer" });
+    const reply = await fetch(COUNTER + what + "/ruchi503.github.io/" + key, { cache: "no-store", referrerPolicy: "no-referrer", keepalive: what === "hit" });
     if (reply.status === 404) return 0;   // nobody has tapped it yet
     if (!reply.ok) throw new Error(reply.status);
     return (await reply.json()).value;

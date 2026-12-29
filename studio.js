@@ -37,7 +37,9 @@
     for (let i = 0; i < 7; i++) if (day(i) >= START) days.push(day(i));
     try {
       const [all, ...each] = await Promise.all(["visits"].concat(days.map(d => "visits-" + d)).map(get));
-      const rows = [["Today", each[0] || 0], ["Last 7 days", each.reduce((a, b) => a + b, 0)], ["Since December 29, 2026", all]];
+      const week = each.reduce((a, b) => a + b, 0);
+      // The total is counted separately and can miss one, so it never shows less than the week.
+      const rows = [["Today", each[0] || 0], ["Last 7 days", week], ["Since December 29, 2026", Math.max(all, week)]];
       rows.forEach(([name, n]) => {
         const box = make("div");
         box.append(make("dt", "", name), make("dd", "", n.toLocaleString("en-US")));
