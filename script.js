@@ -44,13 +44,17 @@
 
   /* ---------- snow, behind everything ---------- */
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  // The garden is being tried out: it shows only after opening the website with ?garden=1 at the end.
-  let garden = false;
+  // Snow in December and January, the garden from February to November.
+  // To see one early: ?garden=1 at the end of the address for the garden, ?garden=0 for the snow.
+  const month = +new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }).slice(5, 7);
+  let garden = month >= 2 && month <= 11;
   try {
     const asked = new URLSearchParams(location.search).get("garden");
-    if (asked) sessionStorage.setItem("ruchi-try-garden", asked === "0" ? "" : "1");
-    garden = !!sessionStorage.getItem("ruchi-try-garden");
-  } catch (e) { /* no garden */ }
+    if (asked) sessionStorage.setItem("ruchi-try-garden", asked === "0" ? "0" : "1");
+    const tried = sessionStorage.getItem("ruchi-try-garden");
+    if (tried) garden = tried === "1";
+  } catch (e) { /* goes by the month */ }
+  if (!me.snow) garden = false;
   if (garden) {
     const s = make("script");
     s.src = "garden.js?v=2";
