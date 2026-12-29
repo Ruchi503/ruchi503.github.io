@@ -363,6 +363,8 @@
       at = next; paint = found;
       art.replaceChildren(img);
       piece.textContent = w.title;
+      // A tap on the picture opens its own part of the gallery.
+      art.href = "gallery.html#" + w.type;
       fit();
       // Gets the pictures on both sides ready.
       if (list.length > 1) [at + 1, at - 1].forEach(n => {
@@ -381,14 +383,16 @@
       if (e.key === "ArrowLeft") step(-1);
     });
     // A swipe flips too.
-    let from = null;
+    let from = null, swiped = 0;
     flip.addEventListener("touchstart", e => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
     flip.addEventListener("touchend", e => {
       if (!from) return;
       const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1];
       from = null;
-      if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) step(x < 0 ? 1 : -1);
+      if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) { swiped = Date.now(); step(x < 0 ? 1 : -1); }
     });
+    // A swipe only flips; it never opens the gallery.
+    art.addEventListener("click", e => { if (Date.now() - swiped < 500) e.preventDefault(); });
     addEventListener("resize", fit);
     go(0);
   }
