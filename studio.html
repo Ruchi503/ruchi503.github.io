@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; img-src 'self' blob: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <title>Ruchi's studio</title>
   <link rel="apple-touch-icon" href="studio-icon.png">
   <link rel="icon" href="studio-icon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Inria+Serif:wght@300;400&display=swap">
-  <link rel="stylesheet" href="style.css?v=47">
-  <link rel="stylesheet" href="studio.css?v=30">
+  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="studio.css?v=48">
 </head>
 <body>
   <header class="top">
@@ -24,6 +24,12 @@
   <main class="page studio">
     <h1>Studio</h1>
     <p id="status" class="status" role="status" hidden></p>
+
+    <section class="visits">
+      <h2>Visitors</h2>
+      <dl id="visits"></dl>
+      <p id="visits-note">Counting your visitors…</p>
+    </section>
 
     <section id="locked" hidden>
       <p>This page adds art to your website. It needs your key the first time you use it on a device.</p>
@@ -80,6 +86,6 @@
     <option value="Paint on canvas"></option>
     <option value="Oil pastel on paper"></option>
   </datalist>
-  <script src="studio.js?v=13"></script>
+  <script src="studio.js?v=48"></script>
 </body>
 </html>

@@ -23,6 +23,32 @@
     if (text) s.scrollIntoView({ block: "center", behavior: "smooth" });
   };
 
+  /* ---------- visitors ---------- */
+  try { localStorage.setItem("ruchi-mine", "1"); } catch (e) { /* this device may be counted */ }
+  (async () => {
+    const START = "2026-12-29", days = [];
+    const get = async k => {
+      const r = await fetch("https://abacus.jasoncameron.dev/get/ruchi503.github.io/" + k, { cache: "no-store", referrerPolicy: "no-referrer" });
+      if (r.status === 404) return 0;
+      if (!r.ok) throw new Error(r.status);
+      return (await r.json()).value;
+    };
+    const day = back => new Date(Date.now() - back * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    for (let i = 0; i < 7; i++) if (day(i) >= START) days.push(day(i));
+    try {
+      const [all, ...each] = await Promise.all(["visits"].concat(days.map(d => "visits-" + d)).map(get));
+      const rows = [["Today", each[0] || 0], ["Last 7 days", each.reduce((a, b) => a + b, 0)], ["Since December 29, 2026", all]];
+      rows.forEach(([name, n]) => {
+        const box = make("div");
+        box.append(make("dt", "", name), make("dd", "", n.toLocaleString("en-US")));
+        $("visits").append(box);
+      });
+      $("visits-note").textContent = "Each person counts once a day. Your own visits on this device aren't counted.";
+    } catch (e) {
+      $("visits-note").textContent = "The counter isn't answering right now. Try again in a few minutes.";
+    }
+  })();
+
   /* ---------- the key ---------- */
   let key = "";
   try { key = localStorage.getItem(STORE) || ""; } catch (e) { /* kept for this visit only */ }

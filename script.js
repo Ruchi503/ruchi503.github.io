@@ -434,6 +434,18 @@
     if (!reply.ok) throw new Error(reply.status);
     return (await reply.json()).value;
   };
+
+  /* ---------- counting visitors: each browser counts once a day, and only the number is kept.
+     The studio page shows the totals. Ruchi's own devices are left out. ---------- */
+  try {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    if (location.hostname === "www.zahvy.com" && !localStorage.getItem("ruchi-mine")
+        && !localStorage.getItem("ruchi-studio-key") && localStorage.getItem("ruchi-visit") !== today) {
+      localStorage.setItem("ruchi-visit", today);
+      count("hit", "visits").catch(() => {});
+      count("hit", "visits-" + today).catch(() => {});
+    }
+  } catch (e) { /* private browsing: not counted */ }
   const paintHearts = key => (hearts[key] || []).forEach(h => {
     const mine = loved.includes(key);
     h.classList.toggle("loved", mine);

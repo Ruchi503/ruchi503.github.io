@@ -45,3 +45,6 @@ input.year { width: 7rem; }
 .year-row img, .year-row .blank { width: 3.5rem; height: 3.5rem; object-fit: cover; background: var(--page); }
 .year-row label { margin: 0; line-height: 1.35; }
 @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .card > img { max-width: 14rem; } }
+.visits dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; margin: 1rem 0; }
+.visits dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.visits dd { margin: 0; font: 300 clamp(2.25rem, 6vw, 3.25rem)/1.1 "Inria Serif", Georgia, serif; color: var(--violet); }
