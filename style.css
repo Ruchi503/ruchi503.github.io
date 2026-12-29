@@ -200,7 +200,9 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 .more { margin: 2.5rem 0 0; }
 
 /* Contact */
-.write { max-width: 38rem; margin-top: 1.5rem; }
+/* The Contact page: only the form, in the middle */
+.contact { max-width: calc(38rem + 2 * var(--edge)); margin-left: auto; margin-right: auto; }
+.write { margin-top: 1.25rem; }
 .write[hidden], .sent[hidden] { display: none; }
 .write p { margin: 0; }
 .write label { display: block; margin: 1.1rem 0 .35rem; font-weight: 600; }
@@ -214,21 +216,7 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 .write button:hover { background: var(--ink); }
 .write button:disabled { opacity: .6; cursor: default; }
 .sent { max-width: 38rem; margin: 1.5rem 0 0; padding: 1rem 1.25rem; background: var(--mist); border-radius: .35rem; }
-.ways { list-style: none; padding: 0; margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
-.ways a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding: 1.25rem 0; border-top: 2px solid var(--lavender); color: var(--ink); text-decoration: none; }
-.ways li:last-child a { border-bottom: 2px solid var(--lavender); }
-.ways strong { font: 300 clamp(1.75rem, 5vw, 3rem)/1.2 "Inria Serif", "Iowan Old Style", Georgia, serif; }
-.ways .logo { display: inline-block; width: .72em; height: .72em; margin-left: .45em; vertical-align: -.04em; }
-.ways span { color: var(--violet); overflow-wrap: anywhere; }
-.ways a:hover { background: var(--mist); }
 
-@media (min-width: 821px) {
-  .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .contact h1 { grid-column: 1 / -1; }
-  .contact .write, .contact .sent { grid-column: 1; }
-  .contact .ways { grid-column: 2; grid-row: 2 / span 2; margin-top: 2rem; }
-  .contact .ways strong { font-size: 2.1rem; }
-}
 
 /* Bottom of every page */
 .bottom { background: var(--ink); color: #fff; padding: 2rem var(--edge) 2.25rem; display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
