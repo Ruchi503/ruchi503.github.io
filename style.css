@@ -231,7 +231,10 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
 }
 
 /* Bottom of every page */
-.bottom { background: var(--ink); color: #fff; padding: 1.5rem var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; }
+.bottom { background: var(--ink); color: #fff; padding: 2rem var(--edge) 2.25rem; display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
+.socials { order: -1; display: flex; justify-content: center; gap: 1rem; margin: 0 0 .5rem; padding: 0; list-style: none; }
+.socials a { display: grid; place-items: center; width: 3rem; height: 3rem; }
+.socials svg { display: block; width: 1.9rem; height: 1.9rem; }
 .bottom p { margin: 0; }
 .bottom a { color: #fff; }
 .bottom a:hover { color: var(--lavender); }
@@ -251,7 +254,7 @@ h3.video-title { font: inherit; font-weight: 600; line-height: 1.4; }
   margin: 0; padding: 5rem var(--edge) 2rem; background: var(--mist); overflow: auto;
 }
 .menu-open .top nav a { padding: .35rem 0; font: 300 clamp(2.5rem, 12vw, 4rem)/1.15 "Inria Serif", "Iowan Old Style", Georgia, serif; }
-.bottom .rights { order: 9; flex-basis: 100%; max-width: 46rem; margin: 0; font-size: 1rem; line-height: 1.55; color: var(--lavender); }
+.bottom .rights { max-width: 46rem; margin: 0; font-size: 1rem; line-height: 1.55; color: var(--lavender); text-wrap: pretty; }
 .bottom .rights a { color: #fff; }
 .bottom .to-privacy { margin-left: .75rem; }
 

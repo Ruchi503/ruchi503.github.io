@@ -266,6 +266,7 @@
   const links = {
     instagram: clean(me.instagram) && "https://www.instagram.com/" + clean(me.instagram) + "/",
     youtube: clean(me.youtube) && "https://www.youtube.com/@" + clean(me.youtube),
+    pinterest: clean(me.pinterest) && "https://www.pinterest.com/" + clean(me.pinterest) + "/",
     shop: clean(me.shop) && "https://" + clean(me.shop).replace(/^https?:\/\//, ""),
     email: clean(me.email) && "mailto:" + clean(me.email)
   };
