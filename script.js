@@ -304,7 +304,18 @@
         }
         const mid = [0, 1, 2].map(k => dots.map(p => p[k]).sort((a, b) => a - b)[dots.length >> 1]);
         const near = dots.filter(p => Math.hypot(p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]) < 26).length;
-        done({ color: mid, plain: near / dots.length > 0.7 });
+        // Where the art itself sits on its background, as parts of the picture from 0 to 1.
+        const M = 160, box = [1, 1, 0, 0];
+        c.width = c.height = M;
+        g.drawImage(img, 0, 0, M, M);
+        const e = g.getImageData(0, 0, M, M).data;
+        for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+          const p = (y * M + x) * 4;
+          if (Math.hypot(e[p] - mid[0], e[p + 1] - mid[1], e[p + 2] - mid[2]) < 45) continue;
+          box[0] = Math.min(box[0], x / M); box[1] = Math.min(box[1], y / M);
+          box[2] = Math.max(box[2], (x + 1) / M); box[3] = Math.max(box[3], (y + 1) / M);
+        }
+        done({ color: mid, plain: near / dots.length > 0.7, box });
       } catch (e) { done(null); }
     };
     img.onerror = () => done(null);
@@ -325,12 +336,20 @@
     const art = $("#flip-art"), piece = $("#flip-piece");
     let at = 0, turn = 0, paint = null;
 
+    // Every picture fills the space from edge to edge. Art on a plain background is
+    // scaled up as far as it fits, and its own background color fills the rest.
     const fit = () => {
-      const w = list[at], shape = (w.width || 1) / (w.height || 1), room = flip.clientWidth / flip.clientHeight;
-      // Art on a plain background, or that would lose too much at the edges, is shown whole on its own color.
-      const whole = !!paint && (paint.plain || Math.min(shape / room, room / shape) < 0.35);
+      const w = list[at], img = art.firstChild, W = flip.clientWidth, H = flip.clientHeight;
+      const [l, t, r, b] = paint ? paint.box : [0, 0, 1, 1], wide = r - l, tall = b - t;
+      const whole = !!paint && paint.plain && wide > 0 && tall > 0 && !(wide > 0.96 && tall > 0.96);
       art.classList.toggle("whole", whole);
       art.style.backgroundColor = whole ? "rgb(" + paint.color + ")" : "";
+      img.style.transform = "";
+      if (!whole) return;
+      const s = Math.min(W / w.width, H / w.height), iw = w.width * s, ih = w.height * s;
+      const side = 2 * $("#flip-next").offsetWidth + 24;
+      const zoom = Math.min(H * 0.9 / (tall * ih), (W - side) / (wide * iw));
+      img.style.transform = `translate(${(0.5 - (l + r) / 2) * iw * zoom}px, ${(0.5 - (t + b) / 2) * ih * zoom}px) scale(${zoom})`;
     };
     const go = async i => {
       const mine = ++turn, next = ((i % list.length) + list.length) % list.length, w = list[next];
