@@ -33,8 +33,10 @@
       "title": "The water lilies",
       "category": "originals",
       "price": null,
-      "description": "An original painting of water lilies by Ruchi, with blue and green brushstrokes, deep red and gold dots.",
-      "details": [],
+      "description": "My original painting of water lilies, inspired by Claude Monet. It has blue and green brushstrokes, deep red and gold dots.",
+      "details": [
+        "The real painting, not a print"
+      ],
       "images": [
         "shop-blue-green-painting.jpg",
         "shop-blue-green-painting-2.jpg"
