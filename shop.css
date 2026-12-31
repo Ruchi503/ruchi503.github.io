@@ -48,7 +48,7 @@ a.small { display: inline-grid; place-items: center; text-decoration: none; }
 .stepper button:disabled { color: var(--lavender); cursor: default; }
 .stepper output { min-width: 2rem; text-align: center; font-variant-numeric: tabular-nums; }
 .buy { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 1rem; }
-.buy .go { min-height: 3rem; }
+.buy .go { min-height: 3rem; text-align: center; }
 .go:disabled { opacity: .6; cursor: default; }
 .go.quiet-go { color: var(--violet); background: #fff; padding: calc(.7rem - 2px) 1.4rem; border: 2px solid var(--violet); }
 .go.quiet-go:hover { color: #fff; background: var(--violet); }
