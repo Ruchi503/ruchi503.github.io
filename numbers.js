@@ -3,8 +3,9 @@
   "use strict";
   const COUNTER = "https://abacus.jasoncameron.dev/get/ruchi503.github.io/";
   // To count something new: add a line here. "since" is the first day it was counted.
+  // "missed" is how many the total failed to count, compared with the days added up.
   const NUMBERS = [
-    { id: "visits", total: "visits", day: "visits-", since: "2026-12-29", name: "Visitors", graph: "Visitors each day", bar: "Visited my website" },
+    { id: "visits", total: "visits", day: "visits-", since: "2026-12-29", name: "Visitors", missed: 1, graph: "Visitors each day", bar: "Visited my website" },
     { id: "looks", total: "look-the-water-lilies", day: "look-the-water-lilies-", since: "2026-12-31", name: "Looked at The water lilies", graph: "People who looked at The water lilies each day", bar: "Looked at The water lilies" },
     { id: "buys", total: "buy-the-water-lilies", day: "buy-the-water-lilies-", since: "2026-12-31", name: "Tapped Buy now", graph: "People who tapped Buy now each day", bar: "Tapped Buy now" },
     { id: "poppy", total: "tap-poppy-sweatshirt", day: "tap-poppy-sweatshirt-", since: "2026-12-31", name: "Tapped the poppy sweatshirt", graph: "People who tapped the poppy sweatshirt each day", bar: "Tapped the poppy sweatshirt" },
@@ -122,14 +123,13 @@
     const all = {};
     const count = Promise.all(NUMBERS.map(async (n, i) => {
       const [total, now] = await Promise.all([get(n.total), get(n.day + today)]), b = tiles.children[i];
-      all[n.id] = Math.max(total, now);
+      all[n.id] = Math.max(total + (n.missed || 0), now);
       b.children[1].textContent = say(all[n.id]);
       b.children[2].textContent = say(now) + " today";
     }));
     try {
       await count;
       await open(shown);
-      // The total is counted separately and can miss one, so it never shows less than the days add up to
       const early = await Promise.all(NUMBERS.map(async n => n.since < COMPARE ? (await Promise.all(span(n.since, move(COMPARE, -1)).map(d => get(n.day + d)))).reduce((a, b) => a + b, 0) : 0));
       const list = NUMBERS.map((n, i) => ({ name: n.bar, n: Math.max(0, all[n.id] - early[i]) }));
       rows($("compare"), list);
