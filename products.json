@@ -29,17 +29,17 @@
   ],
   "products": [
     {
-      "id": "blue-green-painting",
-      "title": "Blue and green painting",
+      "id": "the-water-lilies",
+      "title": "The water lilies",
       "category": "originals",
       "price": null,
-      "description": "An original painting by Ruchi, with blue and green brushstrokes, deep red and gold dots.",
+      "description": "An original painting of water lilies by Ruchi, with blue and green brushstrokes, deep red and gold dots.",
       "details": [],
       "images": [
         "shop-blue-green-painting.jpg",
         "shop-blue-green-painting-2.jpg"
       ],
-      "alt": "Square abstract painting with blue and green brushstrokes around leaf shapes, gold dots and touches of red, held up by hand",
+      "alt": "Square painting of water lilies: green lily pads with gold dots and touches of red on blue water, held up by hand",
       "onlyOne": true
     },
     {
