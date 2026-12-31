@@ -533,7 +533,14 @@
     try {
       const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
       if (location.hostname !== "www.zahvy.com" || localStorage.getItem("ruchi-mine")
-          || localStorage.getItem("ruchi-studio-key") || localStorage.getItem("ruchi-shop") === today) return;
+          || localStorage.getItem("ruchi-studio-key")) return;
+      // The poppy sweatshirt has its own number as well
+      if (a.href.includes("/product/37090183/") && localStorage.getItem("ruchi-tap-poppy-sweatshirt") !== today) {
+        localStorage.setItem("ruchi-tap-poppy-sweatshirt", today);
+        count("hit", "tap-poppy-sweatshirt").catch(() => {});
+        count("hit", "tap-poppy-sweatshirt-" + today).catch(() => {});
+      }
+      if (localStorage.getItem("ruchi-shop") === today) return;
       localStorage.setItem("ruchi-shop", today);
       count("hit", "shop-total").catch(() => {});
       count("hit", "shop-" + today).catch(() => {});

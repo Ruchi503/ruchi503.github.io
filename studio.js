@@ -59,6 +59,7 @@
       };
       await two("looks", "look-the-water-lilies");
       await two("buys", "buy-the-water-lilies");
+      await two("poppy", "tap-poppy-sweatshirt");
       $("visits-note").textContent = "Each person counts once a day. Your own visits on this device aren't counted.";
     } catch (e) {
       $("visits-note").textContent = "The counter isn't answering right now. Try again in a few minutes.";
