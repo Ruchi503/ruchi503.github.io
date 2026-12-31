@@ -74,6 +74,25 @@
     return kept[p.id] - before;
   };
 
+  /* ---------- counting: how many people looked at a piece and tapped Buy now. Once a day for each
+     browser, only the number is kept, and Ruchi's own devices are left out. ---------- */
+  const tally = (what, p) => {
+    try {
+      const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }), name = what + "-" + p.id;
+      if (location.hostname !== "www.zahvy.com" || p.sample || localStorage.getItem("ruchi-mine")
+          || localStorage.getItem("ruchi-studio-key") || localStorage.getItem("ruchi-" + name) === today) return;
+      localStorage.setItem("ruchi-" + name, today);
+      [name, name + "-" + today].forEach(k => {
+        fetch("https://abacus.jasoncameron.dev/hit/ruchi503.github.io/" + k, { cache: "no-store", referrerPolicy: "no-referrer", keepalive: true }).catch(() => {});
+      });
+    } catch (e) { /* private browsing: not counted */ }
+  };
+  const buyLink = (p, cls) => {
+    const a = link(direct(p), cls, "Buy now");
+    a.addEventListener("click", () => tally("buy", p));
+    return a;
+  };
+
   /* ---------- pictures ---------- */
   // Until a product has a photo, a blank print, canvas, card or sticker holds its place.
   const words = (x, y, a, b) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inria Serif, Georgia, serif" font-weight="300" font-size="21" fill="#6b3fa0"><tspan x="${x}">${a}</tspan><tspan x="${x}" dy="25">${b}</tspan></text>`;
@@ -145,7 +164,7 @@
       const row = make("div", "goods-row");
       row.append(make("span", "price", cost(p)));
       if (direct(p)) {
-        const a2 = link(direct(p), "small", "Buy now");
+        const a2 = buyLink(p, "small");
         a2.setAttribute("aria-label", "Buy " + p.title + " now");
         row.append(a2);
       } else if (limit(p)) {
@@ -216,6 +235,7 @@
       one.replaceChildren(box);
     } else {
       document.title = p.title + " | ArtSense shop";
+      tally("look", p);
       let amount = 1;
       const pics = make("div", "one-pictures"), big = make("div"), info = make("div", "one-words");
       big.append(picture(p, 0));
@@ -247,7 +267,7 @@
       if (!limit(p)) info.append(make("p", "say", p.sold ? "This one is sold." : "You can’t buy this one yet."));
       else if (direct(p)) {
         const row = make("div", "buy");
-        row.append(link(direct(p), "go", "Buy now"));
+        row.append(buyLink(p, "go"));
         info.append(row, make("p", "", "You’ll pay on Stripe’s secure page."));
       } else {
         if (limit(p) > 1) info.append(stepper(p, 1, n => { amount = n; }));

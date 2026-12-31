@@ -48,6 +48,17 @@
     try {
       await show("visits", "visits", "visits-");
       await show("shop", "shop-total", "shop-");
+      // One piece for sale: the counter allows about 30 questions at a time, so this asks only for today and the total
+      const two = async (list, name) => {
+        const [all, now] = await Promise.all([get(name), get(name + "-" + day(0))]);
+        [["Today", now], ["Since December 31, 2026", Math.max(all, now)]].forEach(([label, n]) => {
+          const box = make("div");
+          box.append(make("dt", "", label), make("dd", "", n.toLocaleString("en-US")));
+          $(list).append(box);
+        });
+      };
+      await two("looks", "look-the-water-lilies");
+      await two("buys", "buy-the-water-lilies");
       $("visits-note").textContent = "Each person counts once a day. Your own visits on this device aren't counted.";
     } catch (e) {
       $("visits-note").textContent = "The counter isn't answering right now. Try again in a few minutes.";
