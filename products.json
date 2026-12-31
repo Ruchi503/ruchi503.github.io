@@ -2,21 +2,56 @@
   "open": false,
   "currency": "usd",
   "checkout": "",
-  "shipping": { "countries": ["US"], "name": "Shipping", "price": null },
+  "shipping": {
+    "countries": [
+      "US"
+    ],
+    "name": "Shipping",
+    "price": null
+  },
   "categories": [
-    { "id": "prints", "name": "Art Prints" },
-    { "id": "originals", "name": "Original Artwork" },
-    { "id": "cards", "name": "Greeting Cards" },
-    { "id": "stickers", "name": "Stickers" }
+    {
+      "id": "prints",
+      "name": "Art Prints"
+    },
+    {
+      "id": "originals",
+      "name": "Original Artwork"
+    },
+    {
+      "id": "cards",
+      "name": "Greeting Cards"
+    },
+    {
+      "id": "stickers",
+      "name": "Stickers"
+    }
   ],
   "products": [
+    {
+      "id": "blue-green-painting",
+      "title": "Blue and green painting",
+      "category": "originals",
+      "price": null,
+      "description": "An original painting by Ruchi, with blue and green brushstrokes, deep red and gold dots.",
+      "details": [],
+      "images": [
+        "shop-blue-green-painting.jpg",
+        "shop-blue-green-painting-2.jpg"
+      ],
+      "alt": "Square abstract painting with blue and green brushstrokes around leaf shapes, gold dots and touches of red, held up by hand",
+      "onlyOne": true
+    },
     {
       "id": "sample-print-1",
       "title": "Sample art print",
       "category": "prints",
       "price": 10,
       "description": "This is a sample, so you can see how an art print will look here. The art, name, size and price will all change.",
-      "details": ["Size goes here", "Paper goes here"],
+      "details": [
+        "Size goes here",
+        "Paper goes here"
+      ],
       "images": [],
       "sample": true
     },
@@ -26,19 +61,11 @@
       "category": "prints",
       "price": 10,
       "description": "This is a sample, so you can see how two prints look side by side. The art, name, size and price will all change.",
-      "details": ["Size goes here", "Paper goes here"],
+      "details": [
+        "Size goes here",
+        "Paper goes here"
+      ],
       "images": [],
-      "sample": true
-    },
-    {
-      "id": "sample-original",
-      "title": "Sample original",
-      "category": "originals",
-      "price": 100,
-      "description": "This is a sample of a one of a kind piece. Only one can go in the cart, and it can be marked as sold.",
-      "details": ["Size goes here", "Materials go here"],
-      "images": [],
-      "onlyOne": true,
       "sample": true
     },
     {
@@ -47,7 +74,10 @@
       "category": "cards",
       "price": 5,
       "description": "This is a sample, so you can see how a greeting card will look here. The art, name, size and price will all change.",
-      "details": ["Size goes here", "Blank inside, or not"],
+      "details": [
+        "Size goes here",
+        "Blank inside, or not"
+      ],
       "images": [],
       "sample": true
     }

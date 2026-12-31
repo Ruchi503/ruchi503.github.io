@@ -52,7 +52,9 @@
   const byId = id => items.find(p => p.id === id);
   const kindOf = p => kinds.find(k => k.id === p.category) || { id: "", name: "" };
   const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: shop.currency || "usd" }).format(n);
-  const limit = p => p.sold ? 0 : p.onlyOne ? 1 : MOST;
+  const priced = p => typeof p.price === "number" && p.price > 0;
+  const cost = p => priced(p) ? money(p.price) : "Price coming soon";
+  const limit = p => p.sold || !priced(p) ? 0 : p.onlyOne ? 1 : MOST;
   const pageOf = p => "product.html?item=" + encodeURIComponent(p.id);
   const ready = () => /^https:\/\//.test(shop.checkout || "");
   // Things that left the shop leave the cart too
@@ -138,7 +140,7 @@
       const box = make("article", "goods"), a = link(pageOf(p), "goods-link"), title = make("h2", "", p.title);
       a.append(picture(p), title);
       const row = make("div", "goods-row");
-      row.append(make("span", "price", money(p.price)));
+      row.append(make("span", "price", cost(p)));
       if (limit(p)) {
         const b = addButton(p, "small", what => {
           b.textContent = what === "added" ? "Added" : "In your cart";
@@ -147,7 +149,7 @@
         });
         b.setAttribute("aria-label", "Add " + p.title + " to cart");
         row.append(b);
-      } else row.append(make("span", "", "Sold"));
+      } else if (p.sold) row.append(make("span", "", "Sold"));
       box.append(a, make("p", "goods-words", p.description), row);
       return box;
     };
@@ -230,11 +232,11 @@
       say.setAttribute("role", "status");
       const kind = kindOf(p);
       const back = link("shop.html#" + kind.id, "back", kind.name);
-      info.append(back, make("h1", "", p.title), make("p", "price", money(p.price)));
+      info.append(back, make("h1", "", p.title), make("p", "price", cost(p)));
       if (p.onlyOne && !p.sold) info.append(make("p", "", "There’s only one of these."));
       info.append(make("p", "", p.description));
       if ((p.details || []).length) { const ul = make("ul", "facts"); p.details.forEach(t => ul.append(make("li", "", t))); info.append(ul); }
-      if (!limit(p)) info.append(make("p", "say", "This one is sold."));
+      if (!limit(p)) info.append(make("p", "say", p.sold ? "This one is sold." : "You can’t buy this one yet."));
       else {
         if (limit(p) > 1) info.append(stepper(p, 1, n => { amount = n; }));
         const row = make("div", "buy");
