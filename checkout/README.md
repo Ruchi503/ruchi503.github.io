@@ -14,6 +14,8 @@
 - `images`: file names, such as `["my-print.jpg"]`. The first one is the main picture.
 - `onlyOne`: `true` for a one of a kind piece.
 - `sold`: `true` when it's gone.
+- `buy`: a Stripe payment link for this one piece. Buy now opens it, and the piece skips the cart. When it sells, set `sold` to `true` too.
+- `shippingNote`: a short line about shipping, shown under the price.
 - `sample`: `true` marks a sample. Samples can never be bought.
 
 ## Turning on payments

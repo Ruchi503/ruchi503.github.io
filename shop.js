@@ -56,11 +56,13 @@
   const cost = p => priced(p) ? money(p.price) : "Price coming soon";
   const limit = p => p.sold || !priced(p) ? 0 : p.onlyOne ? 1 : MOST;
   const pageOf = p => "product.html?item=" + encodeURIComponent(p.id);
+  // A piece with its own Stripe payment link is bought there, one at a time, and skips the cart
+  const direct = p => !p.sold && !p.sample && priced(p) && /^https:\/\/buy\.stripe\.com\/\w+$/.test(p.buy || "") ? p.buy : "";
   const ready = () => /^https:\/\//.test(shop.checkout || "");
   // Things that left the shop leave the cart too
   Object.keys(kept).forEach(id => {
     const p = byId(id);
-    if (!p || !limit(p)) delete kept[id]; else kept[id] = Math.min(kept[id], limit(p));
+    if (!p || !limit(p) || direct(p)) delete kept[id]; else kept[id] = Math.min(kept[id], limit(p));
   });
   saveCart();
   const add = (p, n) => {
@@ -141,7 +143,11 @@
       a.append(picture(p), title);
       const row = make("div", "goods-row");
       row.append(make("span", "price", cost(p)));
-      if (limit(p)) {
+      if (direct(p)) {
+        const a2 = link(direct(p), "small", "Buy now");
+        a2.setAttribute("aria-label", "Buy " + p.title + " now");
+        row.append(a2);
+      } else if (limit(p)) {
         const b = addButton(p, "small", what => {
           b.textContent = what === "added" ? "Added" : "In your cart";
           found.textContent = p.title + (what === "added" ? " is in your cart." : " is already in your cart.");
@@ -233,11 +239,16 @@
       const kind = kindOf(p);
       const back = link("shop.html#" + kind.id, "back", kind.name);
       info.append(back, make("h1", "", p.title), make("p", "price", cost(p)));
+      if (p.shippingNote && !p.sold) info.append(make("p", "", p.shippingNote));
       if (p.onlyOne && !p.sold) info.append(make("p", "", "There’s only one of these."));
       info.append(make("p", "", p.description));
       if ((p.details || []).length) { const ul = make("ul", "facts"); p.details.forEach(t => ul.append(make("li", "", t))); info.append(ul); }
       if (!limit(p)) info.append(make("p", "say", p.sold ? "This one is sold." : "You can’t buy this one yet."));
-      else {
+      else if (direct(p)) {
+        const row = make("div", "buy");
+        row.append(link(direct(p), "go", "Buy now"));
+        info.append(row, make("p", "", "You’ll pay on Stripe’s secure page."));
+      } else {
         if (limit(p) > 1) info.append(stepper(p, 1, n => { amount = n; }));
         const row = make("div", "buy");
         const now = button("go", "Buy now", () => pay([{ id: p.id, quantity: amount }], "now", t => { say.textContent = t; }, now));

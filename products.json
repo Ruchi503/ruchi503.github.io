@@ -32,7 +32,7 @@
       "id": "the-water-lilies",
       "title": "The water lilies",
       "category": "originals",
-      "price": null,
+      "price": 60,
       "description": "My original painting of water lilies, inspired by Claude Monet. It has blue and green brushstrokes, deep red and gold dots.",
       "details": [
         "Acrylic on canvas",
@@ -44,7 +44,9 @@
         "shop-blue-green-painting-2.jpg"
       ],
       "alt": "Square painting of water lilies: green lily pads with gold dots and touches of red on blue water, held up by hand",
-      "onlyOne": true
+      "onlyOne": true,
+      "buy": "https://buy.stripe.com/fZu28r8T37yQ37G8Am5J600",
+      "shippingNote": "$5 shipping in the United States"
     },
     {
       "id": "sample-print-1",
