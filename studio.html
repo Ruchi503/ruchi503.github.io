@@ -11,7 +11,7 @@
   <link rel="icon" href="studio-icon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Inria+Serif:wght@300;400&display=swap">
   <link rel="stylesheet" href="style.css?v=60">
-  <link rel="stylesheet" href="studio.css?v=54">
+  <link rel="stylesheet" href="studio.css?v=55">
 </head>
 <body>
   <header class="top">
@@ -25,18 +25,19 @@
     <h1>Studio</h1>
     <p id="status" class="status" role="status" hidden></p>
 
-    <section class="visits">
-      <h2>Visitors</h2>
-      <dl id="visits"></dl>
-      <h2>People who looked at The water lilies</h2>
-      <dl id="looks"></dl>
-      <h2>People who tapped Buy now</h2>
-      <dl id="buys"></dl>
-      <h2>People who tapped the poppy sweatshirt</h2>
-      <dl id="poppy"></dl>
-      <h2>People who opened your ZaveCo shop</h2>
-      <dl id="shop"></dl>
-      <p id="visits-note">Counting your visitors…</p>
+    <section class="numbers">
+      <h2>My numbers</h2>
+      <div id="tiles" role="group" aria-label="Pick a number to see its graph"></div>
+      <h3 id="day-title">Visitors each day</h3>
+      <div id="day-graph"></div>
+      <p id="day-note" role="status"></p>
+      <h3>What people did</h3>
+      <p>Since December 31, 2026</p>
+      <div id="compare"><p>Counting…</p></div>
+      <h3>Most loved art</h3>
+      <p id="hearts-note">Counting the hearts. This takes a few seconds.</p>
+      <div id="loved"></div>
+      <p class="how">Each person counts once a day. My own visits on this device aren’t counted. Sales are in <a href="https://dashboard.stripe.com/payments" target="_blank" rel="noopener">Stripe</a>.</p>
     </section>
 
     <section id="locked" hidden>
@@ -94,6 +95,7 @@
     <option value="Paint on canvas"></option>
     <option value="Oil pastel on paper"></option>
   </datalist>
-  <script src="studio.js?v=56"></script>
+  <script src="studio.js?v=57"></script>
+  <script src="numbers.js?v=1"></script>
 </body>
 </html>

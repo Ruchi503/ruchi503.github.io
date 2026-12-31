@@ -23,48 +23,8 @@
     if (text) s.scrollIntoView({ block: "center", behavior: "smooth" });
   };
 
-  /* ---------- visitors ---------- */
+  /* ---------- this device is Ruchi's, so it isn't counted. The numbers are in numbers.js ---------- */
   try { localStorage.setItem("ruchi-mine", "1"); } catch (e) { /* this device may be counted */ }
-  (async () => {
-    const START = "2026-12-29", days = [];
-    const get = async k => {
-      const r = await fetch("https://abacus.jasoncameron.dev/get/ruchi503.github.io/" + k, { cache: "no-store", referrerPolicy: "no-referrer" });
-      if (r.status === 404) return 0;
-      if (!r.ok) throw new Error(r.status);
-      return (await r.json()).value;
-    };
-    const day = back => new Date(Date.now() - back * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-    for (let i = 0; i < 7; i++) if (day(i) >= START) days.push(day(i));
-    // The total is counted separately and can miss one, so it never shows less than the week.
-    const show = async (list, total, daily) => {
-      const [all, ...each] = await Promise.all([total].concat(days.map(d => daily + d)).map(get));
-      const week = each.reduce((a, b) => a + b, 0);
-      [["Today", each[0] || 0], ["Last 7 days", week], ["Since December 29, 2026", Math.max(all, week)]].forEach(([name, n]) => {
-        const box = make("div");
-        box.append(make("dt", "", name), make("dd", "", n.toLocaleString("en-US")));
-        $(list).append(box);
-      });
-    };
-    try {
-      await show("visits", "visits", "visits-");
-      await show("shop", "shop-total", "shop-");
-      // One piece for sale: the counter allows about 30 questions at a time, so this asks only for today and the total
-      const two = async (list, name) => {
-        const [all, now] = await Promise.all([get(name), get(name + "-" + day(0))]);
-        [["Today", now], ["Since December 31, 2026", Math.max(all, now)]].forEach(([label, n]) => {
-          const box = make("div");
-          box.append(make("dt", "", label), make("dd", "", n.toLocaleString("en-US")));
-          $(list).append(box);
-        });
-      };
-      await two("looks", "look-the-water-lilies");
-      await two("buys", "buy-the-water-lilies");
-      await two("poppy", "tap-poppy-sweatshirt");
-      $("visits-note").textContent = "Each person counts once a day. Your own visits on this device aren't counted.";
-    } catch (e) {
-      $("visits-note").textContent = "The counter isn't answering right now. Try again in a few minutes.";
-    }
-  })();
 
   /* ---------- the key ---------- */
   let key = "";

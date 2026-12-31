@@ -45,7 +45,32 @@ input.year { width: 7rem; }
 .year-row img, .year-row .blank { width: 3.5rem; height: 3.5rem; object-fit: cover; background: var(--page); }
 .year-row label { margin: 0; line-height: 1.35; }
 @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .card > img { max-width: 14rem; } }
-.visits dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; margin: 1rem 0; }
-.visits dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.visits dd { margin: 0; font: 300 clamp(2.25rem, 6vw, 3.25rem)/1.1 "Inria Serif", Georgia, serif; color: var(--violet); }
-.visits h2 + dl { margin-bottom: 1.75rem; }
+
+/* The dashboard */
+#tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; margin: 1.25rem 0 0; }
+.tile { display: flex; flex-direction: column; min-height: 9.5rem; padding: 1rem; text-align: left; background: var(--mist); border: 2px solid transparent; border-radius: .35rem; }
+.tile:hover { border-color: var(--lavender); }
+.tile[aria-pressed=true] { background: #fff; border-color: var(--violet); }
+.tile-name { line-height: 1.3; }
+.tile strong { margin-top: auto; font: 300 2.75rem/1.15 "Inria Serif", Georgia, serif; }
+.tile-day { font-size: 1rem; line-height: 1.4; color: var(--plum); }
+.numbers h3 { margin-top: 2.5rem; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; }
+.numbers p { margin: .35rem 0 1rem; }
+.numbers p:empty { display: none; }
+#day-graph { min-height: 250px; margin-top: .75rem; }
+#day-graph svg { display: block; }
+.mark { fill: var(--violet); }
+.track { fill: var(--mist); }
+.floor { stroke: var(--lavender); }
+#day-graph text { font: 400 16px Figtree, system-ui, sans-serif; text-anchor: middle; fill: var(--plum); }
+#day-graph .count { font-weight: 600; fill: var(--ink); }
+.bars { margin: 1rem 0 0; padding: 0; list-style: none; }
+.studio .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; margin: 0 0 1rem; line-height: 1.35; }
+.bars strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bars svg { grid-column: 1 / -1; display: block; width: 100%; height: .875rem; border-radius: 0 4px 4px 0; }
+.numbers .how { margin-top: 2rem; }
+@media (max-width: 760px) {
+  #tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { min-height: 8.5rem; }
+  .tile:first-child { grid-column: 1 / -1; min-height: 0; }
+}
