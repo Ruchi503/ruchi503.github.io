@@ -48,7 +48,8 @@
     root.replaceChildren(make("p", "shop-note", "The shop couldn’t load. Check your connection, then open this page again."));
     return;
   }
-  const kinds = shop.categories, items = shop.products;
+  const kinds = shop.categories;
+  const items = shop.products.filter(p => !shop.open || !p.sample);   // samples show only while the shop is closed
   const byId = id => items.find(p => p.id === id);
   const kindOf = p => kinds.find(k => k.id === p.category) || { id: "", name: "" };
   const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: shop.currency || "usd" }).format(n);
