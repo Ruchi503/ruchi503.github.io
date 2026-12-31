@@ -1,0 +1,87 @@
+/* The shop pages. Colors and fonts come from style.css. */
+.top .shop #cart-count:not(:empty) { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; margin-left: .45rem; padding: 0 .4rem; font-size: 1rem; line-height: 1; color: #fff; background: var(--violet); border-radius: 1rem; }
+.shop-page h1 { margin-bottom: .5rem; }
+.shop-note { padding: 1rem 0; }
+.shop-note p { margin: 0 0 1rem; }
+.shop-note h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+#not-open { margin: .5rem 0 0; padding: .8rem 1.1rem; background: var(--mist); border-radius: .35rem; width: fit-content; }
+#not-open[hidden] { display: none; }
+.shop-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; margin: 1rem 0 1.75rem; }
+.shop-tools .filters { margin: 0; }
+.find { flex: 0 1 18rem; }
+.find input { width: 100%; min-height: 3rem; padding: .6rem .9rem; font: inherit; color: inherit; background: #fff; border: 2px solid var(--lavender); border-radius: .35rem; -webkit-appearance: none; appearance: none; }
+.find input::placeholder { color: var(--plum); opacity: 1; }
+#found { min-height: 1.6em; margin: -1rem 0 .5rem; color: var(--plum); }
+
+#goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3.5vw, 3rem); }
+#goods > .shop-note { grid-column: 1 / -1; }
+.goods { display: flex; flex-direction: column; }
+.goods-link { color: var(--ink); text-decoration: none; }
+.goods h2 { margin-top: 1rem; font-size: clamp(1.35rem, 2.3vw, 1.65rem); line-height: 1.2; text-wrap: balance; }
+.goods-link:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.goods-words { margin: .4rem 0 .75rem; line-height: 1.45; }
+.goods-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: auto; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.goods-picture { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--mist); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.goods-picture img { width: 100%; height: 100%; object-fit: contain; }
+.blank, .blank svg { display: block; width: 100%; height: 100%; }
+.soon .goods-picture { background: none; box-shadow: inset 0 0 0 2px var(--mist); }
+.tag { position: absolute; top: .75rem; left: .75rem; padding: .2rem .7rem; font-size: 1rem; font-weight: 600; color: var(--plum); background: #fff; border-radius: .35rem; }
+.small, .quiet-go { min-height: 2.75rem; padding: .45rem 1rem; font-weight: 600; color: var(--violet); background: #fff; border: 2px solid var(--violet); border-radius: .35rem; }
+.small:hover, .quiet-go:hover { color: #fff; background: var(--violet); }
+.clothes { margin: clamp(2.5rem, 6vw, 4rem) 0 0; }
+
+#one { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.75rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
+#one > .shop-note { grid-column: 1 / -1; }
+.one-words h1 { margin: .25rem 0 .5rem; font-size: clamp(2.25rem, 5vw, 3.5rem); text-wrap: balance; }
+.one-words p { margin: 0 0 1rem; max-width: 34em; }
+.one-words > .price { font-size: 1.5rem; }
+.back { display: inline-block; padding: .5rem 0; }
+.facts { margin: 0 0 1.25rem; padding-left: 1.2rem; }
+.one-more { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+.one-more button { width: 5rem; height: 5rem; padding: 0; background: var(--mist); border: 2px solid transparent; }
+.one-more button[aria-pressed=true] { border-color: var(--violet); }
+.one-more img { width: 100%; height: 100%; object-fit: contain; }
+.stepper { display: inline-flex; align-items: center; border: 2px solid var(--lavender); border-radius: .35rem; background: #fff; }
+.stepper button { width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.4rem; line-height: 1; color: var(--violet); background: none; border: 0; touch-action: manipulation; }
+.stepper button:disabled { color: var(--lavender); cursor: default; }
+.stepper output { min-width: 2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.buy { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 1rem; }
+.buy .go { min-height: 3rem; }
+.go:disabled { opacity: .6; cursor: default; }
+.go.quiet-go { color: var(--violet); background: #fff; padding: calc(.7rem - 2px) 1.4rem; border: 2px solid var(--violet); }
+.go.quiet-go:hover { color: #fff; background: var(--violet); }
+.say:empty { display: none; }
+.say { font-weight: 600; }
+
+#cart { margin-top: 1rem; }
+#cart:has(.lines) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.lines { margin: 0; padding: 0; list-style: none; }
+.lines li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 1.25rem; padding: 1.25rem 0; border-top: 2px solid var(--mist); }
+.lines .tag { display: none; }
+.lines h2 { font-size: 1.45rem; line-height: 1.2; }
+.lines h2 a { color: var(--ink); text-decoration: none; }
+.lines h2 a:hover { text-decoration: underline; }
+.line-row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: .6rem; }
+.total { padding: 1.5rem; background: var(--mist); border-radius: .35rem; }
+.total p { margin: 0 0 1rem; }
+.total .go { display: block; width: 100%; margin-bottom: 1rem; }
+.subtotal { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.25rem; }
+.subtotal strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+#order { max-width: 34rem; }
+#order .subtotal { padding-top: .75rem; border-top: 2px solid var(--lavender); }
+
+@media (max-width: 760px) {
+  #goods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #one, #cart:has(.lines) { grid-template-columns: minmax(0, 1fr); }
+  .find { flex: 1 1 100%; }
+}
+@media (max-width: 640px) {
+  .goods-words { display: none; }
+  .soon .goods-words { display: block; }
+  .goods h2 { margin-bottom: .4rem; }
+  .goods-row { display: grid; justify-content: stretch; }
+  .goods-row .small { width: 100%; padding: .45rem .25rem; }
+  .buy .go { flex: 1 1 100%; }
+  .lines li { grid-template-columns: 5rem minmax(0, 1fr) auto; gap: .9rem; }
+}
