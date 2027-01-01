@@ -2,6 +2,10 @@
   "month": "2027-01",
   "videos": [
     {
+      "link": "https://www.youtube.com/watch?v=anWWfrwGJjE",
+      "title": "My Favorite Products of 2026 | Art & Tech Finds"
+    },
+    {
       "link": "https://www.youtube.com/watch?v=qYbslKwN9g8",
       "title": "I Created a Website Using Claude & ChatGPT! (So Easy!)"
     },
@@ -32,16 +36,12 @@
     {
       "link": "https://www.youtube.com/watch?v=N_09mV0LBn4",
       "title": "Create a Fall Pattern in Inkscape"
-    },
-    {
-      "link": "https://www.youtube.com/watch?v=2j_SX8LcHOE",
-      "title": "Draw With Me: Cozy Fall Lakeside Porch"
     }
   ],
   "shorts": [
     {
       "link": "https://www.youtube.com/shorts/Tg5d5I2LpbM",
-      "title": "Last illustration of 2026"
+      "title": "Draw with me ✍️"
     },
     {
       "link": "https://www.youtube.com/shorts/kodAkCAZ36I",
