@@ -75,6 +75,56 @@
     }
   },
   {
+    "file": "happy-new-years.jpg",
+    "title": "Happy New Years",
+    "type": "indian",
+    "details": "",
+    "year": "2026",
+    "alt": "Round mandala in light purple, pink and brown with a yellow flower center, and the words Happy New Years in big black brush letters on a pale pink background",
+    "small": "small/happy-new-years.webp",
+    "width": 1349,
+    "height": 1800,
+    "wall": {
+      "color": [
+        243,
+        211,
+        215
+      ],
+      "plain": true,
+      "box": [
+        0.045,
+        0.028,
+        0.995,
+        0.93
+      ]
+    }
+  },
+  {
+    "file": "glowing-flower-mandala.jpg",
+    "title": "Glowing flower mandala",
+    "type": "indian",
+    "details": "",
+    "year": "2026",
+    "alt": "Mandala shaped like a four-petaled flower in cream, light blue and pink, with a soft purple and teal glow and white lines around it on a golden tan background",
+    "small": "small/glowing-flower-mandala.webp",
+    "width": 2000,
+    "height": 1500,
+    "wall": {
+      "color": [
+        238,
+        199,
+        139
+      ],
+      "plain": false,
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  {
     "file": "blossom-mandala.jpg",
     "title": "Blossom mandala",
     "type": "indian",
